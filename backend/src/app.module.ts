@@ -7,6 +7,8 @@ import { CategoriesModule } from './features/categories/categories.module';
 import { ProductHistoryModule } from './features/product-history/product-history.module';
 import { NotificationsModule } from './features/notifications/notifications.module';
 import { IdentityModule } from './features/identity/identity.module';
+import { CartModule } from './features/cart/cart.module';
+import { OrdersModule } from './features/orders/orders.module';
 import { OpenApiModule } from './infrastructure/openapi/openapi.module';
 import { LifecycleModule } from './infrastructure/lifecycle/lifecycle.module';
 
@@ -21,6 +23,8 @@ import { LifecycleModule } from './infrastructure/lifecycle/lifecycle.module';
     ProductsModule,
     NotificationsModule,
     IdentityModule,
+    CartModule,
+    OrdersModule,
   ],
 })
 export class AppModule {}

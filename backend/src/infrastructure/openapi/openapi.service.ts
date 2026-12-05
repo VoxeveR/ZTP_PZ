@@ -4,12 +4,14 @@ import { ProductsModule } from '../../features/products/products.module';
 import { ProductHistoryModule } from '../../features/product-history/product-history.module';
 import { NotificationsModule } from '../../features/notifications/notifications.module';
 import { IdentityModule } from '../../features/identity/identity.module';
+import { CartModule } from '../../features/cart/cart.module';
+import { OrdersModule } from '../../features/orders/orders.module';
 
 @Injectable()
 export class OpenApiService {
   setup(app: INestApplication): void {
     // /docs documents the whole API; the other pages show one functional area each.
-    this.publish(app, 'docs', 'ZTP API', 'Products, product history, notifications and identity');
+    this.publish(app, 'docs', 'ZTP API', 'Products, product history, notifications, identity, cart and orders');
     this.publish(app, 'products-docs', 'Products API', 'Products CRUD, validation, PATCH and product history', [
       ProductsModule,
       ProductHistoryModule,
@@ -19,6 +21,10 @@ export class OpenApiService {
     ]);
     this.publish(app, 'identity-docs', 'Identity API', 'Registration, cookie sessions (auth_token), current user', [
       IdentityModule,
+    ]);
+    this.publish(app, 'cart-docs', 'Cart API', 'Cart, checkout and order history (log in at /identity-docs first)', [
+      CartModule,
+      OrdersModule,
     ]);
   }
 

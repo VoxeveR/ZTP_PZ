@@ -1,0 +1,44 @@
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { EntityManager, Repository } from 'typeorm';
+import { Order } from './order.entity';
+import { OrderItem } from './order-item.entity';
+import { OrderStatus } from './order-status';
+
+export type OrderValues = Pick<Order, 'userId' | 'orderNumber' | 'status' | 'itemsCount' | 'totalAmount'>;
+export type OrderItemValues = Pick<OrderItem, 'productId' | 'productName' | 'unitPrice' | 'quantity' | 'lineTotal'>;
+
+@Injectable()
+export class OrdersRepository {
+  constructor(@InjectRepository(Order) private readonly orders: Repository<Order>) {}
+
+  findByUser(userId: number): Promise<Order[]> {
+    return this.orders.find({ where: { userId }, order: { createdAt: 'DESC', id: 'DESC' } });
+  }
+
+  /** Order with its items, only if it belongs to the user. */
+  findByIdForUser(id: number, userId: number, manager?: EntityManager): Promise<Order | null> {
+    return (manager?.getRepository(Order) ?? this.orders).findOne({
+      where: { id, userId },
+      relations: { items: true },
+      order: { items: { id: 'ASC' } },
+    });
+  }
+
+  /** Inserts the order and its items inside the caller's transaction. */
+  async create(manager: EntityManager, values: OrderValues, items: OrderItemValues[]): Promise<Order> {
+    const orders = manager.getRepository(Order);
+    const order = await orders.save(orders.create(values));
+    const orderItems = manager.getRepository(OrderItem);
+    await orderItems.save(items.map((item) => orderItems.create({ ...item, order: { id: order.id } })));
+    return order;
+  }
+
+  async setOrderNumber(manager: EntityManager, id: number, orderNumber: string): Promise<void> {
+    await manager.getRepository(Order).update(id, { orderNumber });
+  }
+
+  async setStatus(manager: EntityManager, id: number, status: OrderStatus): Promise<void> {
+    await manager.getRepository(Order).update(id, { status });
+  }
+}
