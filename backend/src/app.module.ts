@@ -6,6 +6,7 @@ import { ProductsModule } from './features/products/products.module';
 import { CategoriesModule } from './features/categories/categories.module';
 import { ProductHistoryModule } from './features/product-history/product-history.module';
 import { NotificationsModule } from './features/notifications/notifications.module';
+import { IdentityModule } from './features/identity/identity.module';
 import { OpenApiModule } from './infrastructure/openapi/openapi.module';
 import { LifecycleModule } from './infrastructure/lifecycle/lifecycle.module';
 
@@ -19,6 +20,7 @@ import { LifecycleModule } from './infrastructure/lifecycle/lifecycle.module';
     ProductHistoryModule,
     ProductsModule,
     NotificationsModule,
+    IdentityModule,
   ],
 })
 export class AppModule {}

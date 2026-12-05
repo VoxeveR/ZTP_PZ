@@ -17,7 +17,16 @@ export function validateEnvironment(config: Record<string, unknown>) {
     NTFY_URL: readText(config.NTFY_URL, 'http://localhost:8088', 'NTFY_URL'),
     NOTIFICATION_WORKER_ENABLED: readBoolean(config.NOTIFICATION_WORKER_ENABLED, true, 'NOTIFICATION_WORKER_ENABLED'),
     NOTIFICATION_WORKER_INTERVAL_MS: readInterval(config.NOTIFICATION_WORKER_INTERVAL_MS, 5000),
+    SESSION_TTL_SECONDS: readSessionTtl(config.SESSION_TTL_SECONDS, 1800),
   };
+}
+
+function readSessionTtl(value: unknown, fallback: number): number {
+  const ttl = value === undefined ? fallback : Number(value);
+  if (!Number.isInteger(ttl) || ttl < 1 || ttl > 2592000) {
+    throw new Error('SESSION_TTL_SECONDS must be an integer between 1 and 2592000');
+  }
+  return ttl;
 }
 
 function readBoolean(value: unknown, fallback: boolean, key: string): boolean {
