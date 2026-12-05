@@ -1,0 +1,59 @@
+2026-12-05T14:09:15.023Z LOG   [RoutesResolver] ProductHistoryController {/api/v1/products/:id/history}:
+2026-12-05T14:09:15.030Z LOG   [RouterExplorer] Mapped {/api/v1/products/:id/history, GET} route
+2026-12-05T14:09:15.030Z LOG   [RoutesResolver] ProductsController {/api/v1/products}:
+2026-12-05T14:09:15.031Z LOG   [RouterExplorer] Mapped {/api/v1/products, GET} route
+2026-12-05T14:09:15.031Z LOG   [RouterExplorer] Mapped {/api/v1/products/:id, GET} route
+2026-12-05T14:09:15.032Z LOG   [RouterExplorer] Mapped {/api/v1/products, POST} route
+2026-12-05T14:09:15.032Z LOG   [RouterExplorer] Mapped {/api/v1/products/:id, PUT} route
+2026-12-05T14:09:15.033Z LOG   [RouterExplorer] Mapped {/api/v1/products/:id, PATCH} route
+2026-12-05T14:09:15.034Z LOG   [RouterExplorer] Mapped {/api/v1/products/:id, DELETE} route
+2026-12-05T14:09:15.034Z LOG   [RoutesResolver] NotificationsController {/api/v1/notifications}:
+2026-12-05T14:09:15.035Z LOG   [RouterExplorer] Mapped {/api/v1/notifications, POST} route
+2026-12-05T14:09:15.035Z LOG   [RouterExplorer] Mapped {/api/v1/notifications/process-ready, POST} route
+2026-12-05T14:09:15.035Z LOG   [RouterExplorer] Mapped {/api/v1/notifications/:id/send-now, POST} route
+2026-12-05T14:09:15.036Z LOG   [RouterExplorer] Mapped {/api/v1/notifications, GET} route
+2026-12-05T14:09:15.036Z LOG   [RouterExplorer] Mapped {/api/v1/notifications/:id, GET} route
+2026-12-05T14:09:15.036Z LOG   [RouterExplorer] Mapped {/api/v1/notifications/:id/status, PATCH} route
+2026-12-05T14:09:15.036Z LOG   [RoutesResolver] NotificationsMetricsController {/api/v1/metrics}:
+2026-12-05T14:09:15.037Z LOG   [RouterExplorer] Mapped {/metrics, GET} route
+2026-12-05T14:09:15.037Z LOG   [RoutesResolver] IdentityController {/api/v1/auth}:
+2026-12-05T14:09:15.037Z LOG   [RouterExplorer] Mapped {/api/v1/auth/register, POST} route
+2026-12-05T14:09:15.037Z LOG   [RouterExplorer] Mapped {/api/v1/auth/login, POST} route
+2026-12-05T14:09:15.038Z LOG   [RouterExplorer] Mapped {/api/v1/auth/me, GET} route
+2026-12-05T14:09:15.038Z LOG   [RouterExplorer] Mapped {/api/v1/auth/logout, POST} route
+2026-12-05T14:09:15.038Z LOG   [RoutesResolver] CartController {/api/v1/cart}:
+2026-12-05T14:09:15.039Z LOG   [RouterExplorer] Mapped {/api/v1/cart, GET} route
+2026-12-05T14:09:15.039Z LOG   [RouterExplorer] Mapped {/api/v1/cart/items, POST} route
+2026-12-05T14:09:15.039Z LOG   [RouterExplorer] Mapped {/api/v1/cart/items/:itemId, PATCH} route
+2026-12-05T14:09:15.040Z LOG   [RouterExplorer] Mapped {/api/v1/cart/items/:itemId, DELETE} route
+2026-12-05T14:09:15.040Z LOG   [RouterExplorer] Mapped {/api/v1/cart/checkout, POST} route
+2026-12-05T14:09:15.041Z LOG   [RoutesResolver] OrdersController {/api/v1/orders}:
+2026-12-05T14:09:15.041Z LOG   [RouterExplorer] Mapped {/api/v1/orders, GET} route
+2026-12-05T14:09:15.041Z LOG   [RouterExplorer] Mapped {/api/v1/orders/:id, GET} route
+2026-12-05T14:09:15.042Z LOG   [RouterExplorer] Mapped {/api/v1/orders/:id/complete, POST} route
+2026-12-05T14:09:15.043Z LOG   [LifecycleService] Lifecycle module initialized
+2026-12-05T14:09:15.045Z LOG   [NotificationWorker] Notification worker started; interval 5000 ms
+2026-12-05T14:09:15.046Z LOG   [LifecycleService] Application initialized; preparing to listen for requests
+2026-12-05T14:09:15.046Z LOG   [NestApplication] Nest application successfully started
+2026-12-05T14:09:23.578Z LOG   [IdentityService] Registered user 1
+2026-12-05T14:09:28.996Z LOG   [IdentityService] Registered user 2
+2026-12-05T14:09:30.512Z LOG   [IdentityService] User 1 logged in
+2026-12-05T14:09:36.374Z LOG   [IdentityService] User 2 logged in
+2026-12-05T14:09:38.265Z LOG   [IdentityService] Session closed
+2026-12-05T14:09:41.807Z LOG   [IdentityService] User 1 logged in
+2026-12-05T14:09:43.018Z LOG   [ProductsService] Created product with ID 5
+2026-12-05T14:09:44.497Z LOG   [ProductsService] Created product with ID 6
+2026-12-05T14:09:46.200Z LOG   [CartService] Cart 1: +2 × product 5
+2026-12-05T14:09:47.561Z LOG   [CartService] Cart 1: +2 × product 5
+2026-12-05T14:09:53.993Z LOG   [CartService] Cart 1: +1 × product 6
+2026-12-05T14:09:58.081Z LOG   [CheckoutHandler] User 1 checked out cart 1 as order ZAM-20261205-000001
+2026-12-05T14:10:10.323Z LOG   [NotificationsService] Created notification with ID 1 scheduled at 2026-12-05T14:10:11.313Z
+2026-12-05T14:10:10.331Z LOG   [NotificationsService] Created notification with ID 2 scheduled at 2026-12-05T14:10:11.313Z
+2026-12-05T14:10:10.331Z LOG   [CompleteOrderHandler] Order ZAM-20261205-000001 completed (Idempotency-Key complete-test-001)
+2026-12-05T14:10:12.555Z LOG   [CompleteOrderHandler] Idempotent replay of CompleteOrderCommand for order ZAM-20261205-000001
+2026-12-05T14:10:15.244Z LOG   [NotificationsService] Notification 1 (EMAIL) is SENT
+2026-12-05T14:10:15.324Z LOG   [NotificationsService] Notification 2 (PUSH) is SENT
+2026-12-05T14:10:15.328Z LOG   [NotificationWorker] Processed 2 due notification(s)
+2026-12-05T14:11:02.521Z LOG   [LifecycleService] Application teardown started
+2026-12-05T14:11:02.524Z LOG   [LifecycleService] Shutdown requested (app.close()); draining HTTP requests before releasing resources
+2026-12-05T14:11:02.528Z LOG   [LifecycleService] HTTP server closed (app.close()); running resource shutdown hooks

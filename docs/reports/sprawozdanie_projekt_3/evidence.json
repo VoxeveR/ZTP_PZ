@@ -1,0 +1,1134 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "database": "ztp_test_b82e860d0dd7447c854f36c522c5ac64",
+  "topic": "ztp-zamowienia-mxahnngn",
+  "capturedAt": "2026-12-05T14:09:16.163Z",
+  "cases": [
+    {
+      "key": "01-register-201",
+      "method": "POST",
+      "route": "/api/v1/auth/register",
+      "requestBody": {
+        "email": "jan.kowalski@example.com",
+        "password": "StrongPass1!",
+        "confirmPassword": "StrongPass1!",
+        "firstName": "Jan",
+        "lastName": "Kowalski"
+      },
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"63-8pI7+SwFh/BwlRVG0Hw3cMMiuTs\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "99",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:23 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "email": "jan.kowalski@example.com",
+        "firstName": "Jan",
+        "lastName": "Kowalski",
+        "isActive": true
+      },
+      "image": "assets/01-register-201.png"
+    },
+    {
+      "key": "02-register-weak-422",
+      "method": "POST",
+      "route": "/api/v1/auth/register",
+      "requestBody": {
+        "email": "anna.nowak@example.com",
+        "password": "strongpass1!",
+        "confirmPassword": "strongpass1!",
+        "firstName": "Anna",
+        "lastName": "Nowak"
+      },
+      "params": {},
+      "status": 422,
+      "responseHeaders": {
+        "etag": "W/\"71-B+L0QKKGfGYwkAsHZqvrIu0yHZs\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "113",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:25 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "statusCode": 422,
+        "message": "Password must contain at least one uppercase letter",
+        "error": "UNPROCESSABLE_ENTITY"
+      },
+      "image": "assets/02-register-weak-422.png"
+    },
+    {
+      "key": "03-register-duplicate-409",
+      "method": "POST",
+      "route": "/api/v1/auth/register",
+      "requestBody": {
+        "email": "Jan.Kowalski@Example.com",
+        "password": "StrongPass1!",
+        "confirmPassword": "StrongPass1!",
+        "firstName": "Jan",
+        "lastName": "Kowalski"
+      },
+      "params": {},
+      "status": 409,
+      "responseHeaders": {
+        "etag": "W/\"64-4MVI9aSaKfAgf8ZwauqytN67TF0\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "100",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:26 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "statusCode": 409,
+        "message": "An account with this e-mail address already exists",
+        "error": "CONFLICT"
+      },
+      "image": "assets/03-register-duplicate-409.png"
+    },
+    {
+      "key": "register-b",
+      "method": "POST",
+      "route": "/api/v1/auth/register",
+      "requestBody": {
+        "email": "anna.nowak@example.com",
+        "password": "OtherPass2#",
+        "confirmPassword": "OtherPass2#",
+        "firstName": "Anna",
+        "lastName": "Nowak"
+      },
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"5f-uLbAINq1YxzN3jy3lZdSbz0dgbE\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "95",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:28 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 2,
+        "email": "anna.nowak@example.com",
+        "firstName": "Anna",
+        "lastName": "Nowak",
+        "isActive": true
+      }
+    },
+    {
+      "key": "04-login-200",
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "requestBody": {
+        "email": "jan.kowalski@example.com",
+        "password": "StrongPass1!"
+      },
+      "params": {},
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"6c-nWq5D2Z5esk0rKab4iFvJJylxNI\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "108",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:30 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "user": {
+          "id": 1,
+          "email": "jan.kowalski@example.com",
+          "firstName": "Jan",
+          "lastName": "Kowalski",
+          "isActive": true
+        }
+      },
+      "image": "assets/04-login-200.png"
+    },
+    {
+      "key": "06-me-200",
+      "method": "GET",
+      "route": "/api/v1/auth/me",
+      "params": {},
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"63-8pI7+SwFh/BwlRVG0Hw3cMMiuTs\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "99",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:34 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "email": "jan.kowalski@example.com",
+        "firstName": "Jan",
+        "lastName": "Kowalski",
+        "isActive": true
+      },
+      "image": "assets/06-me-200.png"
+    },
+    {
+      "key": "07-login-b-override",
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "requestBody": {
+        "email": "anna.nowak@example.com",
+        "password": "OtherPass2#"
+      },
+      "params": {},
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"68-Fu/kJbvarKNs70irpepDypl9Ow0\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "104",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:36 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "user": {
+          "id": 2,
+          "email": "anna.nowak@example.com",
+          "firstName": "Anna",
+          "lastName": "Nowak",
+          "isActive": true
+        }
+      },
+      "image": "assets/07-login-b-override.png"
+    },
+    {
+      "key": "09-logout-204",
+      "method": "POST",
+      "route": "/api/v1/auth/logout",
+      "params": {},
+      "status": 204,
+      "responseHeaders": {
+        "access-control-allow-origin": "http://localhost:5173",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:38 GMT",
+        "x-powered-by": "Express",
+        "vary": "Origin",
+        "connection": "keep-alive"
+      },
+      "responseBody": "",
+      "image": "assets/09-logout-204.png"
+    },
+    {
+      "key": "10-me-401",
+      "method": "GET",
+      "route": "/api/v1/auth/me",
+      "params": {},
+      "status": 401,
+      "responseHeaders": {
+        "etag": "W/\"47-FuJeuluo77gsIJIe4HKAjvRiKHU\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "71",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:39 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "message": "No active session",
+        "error": "Unauthorized",
+        "statusCode": 401
+      },
+      "image": "assets/10-me-401.png"
+    },
+    {
+      "key": "login-a",
+      "method": "POST",
+      "route": "/api/v1/auth/login",
+      "requestBody": {
+        "email": "jan.kowalski@example.com",
+        "password": "StrongPass1!"
+      },
+      "params": {},
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"6c-nWq5D2Z5esk0rKab4iFvJJylxNI\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "108",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:41 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "user": {
+          "id": 1,
+          "email": "jan.kowalski@example.com",
+          "firstName": "Jan",
+          "lastName": "Kowalski",
+          "isActive": true
+        }
+      }
+    },
+    {
+      "key": "product-mouse",
+      "method": "POST",
+      "route": "/api/v1/products",
+      "requestBody": {
+        "name": "Mouse1",
+        "price": "49.99",
+        "quantity": 5,
+        "categoryId": 1
+      },
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"88-73z5J3QtBGpT9fJgg4O2aO5dzM0\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "136",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:43 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 5,
+        "name": "Mouse1",
+        "price": "49.99",
+        "quantity": 5,
+        "category": {
+          "id": 1,
+          "name": "Electronics",
+          "minPrice": "10.00",
+          "maxPrice": "100000.00"
+        }
+      }
+    },
+    {
+      "key": "product-pad",
+      "method": "POST",
+      "route": "/api/v1/products",
+      "requestBody": {
+        "name": "Pad1",
+        "price": "19.99",
+        "quantity": 3,
+        "categoryId": 1
+      },
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"86-nToNsbHn2QjEM66T7dAfZCFeX/Y\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "134",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:44 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 6,
+        "name": "Pad1",
+        "price": "19.99",
+        "quantity": 3,
+        "category": {
+          "id": 1,
+          "name": "Electronics",
+          "minPrice": "10.00",
+          "maxPrice": "100000.00"
+        }
+      }
+    },
+    {
+      "key": "11-cart-add-201",
+      "method": "POST",
+      "route": "/api/v1/cart/items",
+      "requestBody": {
+        "productId": 5,
+        "quantity": 2
+      },
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"d7-AF9Qx5iVwhwd4G+etTF/opgWj4k\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "215",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:46 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 2,
+            "availableQuantity": 5,
+            "lineTotal": "99.98"
+          }
+        ],
+        "itemsCount": 2,
+        "totalAmount": "99.98",
+        "updatedAt": "2026-12-05T14:09:46.201Z"
+      }
+    },
+    {
+      "key": "11-cart-add-again-201",
+      "method": "POST",
+      "route": "/api/v1/cart/items",
+      "requestBody": {
+        "productId": 5,
+        "quantity": 2
+      },
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"d9-902mno1UrGnoAqd3V15lmbJcKwg\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "217",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:47 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 4,
+            "availableQuantity": 5,
+            "lineTotal": "199.96"
+          }
+        ],
+        "itemsCount": 4,
+        "totalAmount": "199.96",
+        "updatedAt": "2026-12-05T14:09:47.561Z"
+      },
+      "image": "assets/11-cart-add-again-201.png"
+    },
+    {
+      "key": "12-cart-over-422",
+      "method": "POST",
+      "route": "/api/v1/cart/items",
+      "requestBody": {
+        "productId": 5,
+        "quantity": 2
+      },
+      "params": {},
+      "status": 422,
+      "responseHeaders": {
+        "etag": "W/\"89-SGvFDLUetwNdZsK2toUzx1lbQDc\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "137",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:49 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "statusCode": 422,
+        "message": "Only 5 piece(s) of Mouse1 are in stock; requested 6 (4 already in the cart)",
+        "error": "UNPROCESSABLE_ENTITY"
+      },
+      "image": "assets/12-cart-over-422.png"
+    },
+    {
+      "key": "13-cart-float-400",
+      "method": "POST",
+      "route": "/api/v1/cart/items",
+      "requestBody": {
+        "productId": 5,
+        "quantity": 1.5
+      },
+      "params": {},
+      "status": 400,
+      "responseHeaders": {
+        "etag": "W/\"59-XWTf7V+1PQaDGoRvJz7t5HSYrjk\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "89",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:51 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "message": [
+          "quantity must be an integer number"
+        ],
+        "error": "Bad Request",
+        "statusCode": 400
+      },
+      "image": "assets/13-cart-float-400.png"
+    },
+    {
+      "key": "cart-add-pad",
+      "method": "POST",
+      "route": "/api/v1/cart/items",
+      "requestBody": {
+        "productId": 6,
+        "quantity": 1
+      },
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"150-g4N175oc80xunLNf2efeWE1ur1Y\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "336",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:54 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 4,
+            "availableQuantity": 5,
+            "lineTotal": "199.96"
+          },
+          {
+            "id": 2,
+            "productId": 6,
+            "productName": "Pad1",
+            "unitPrice": "19.99",
+            "quantity": 1,
+            "availableQuantity": 3,
+            "lineTotal": "19.99"
+          }
+        ],
+        "itemsCount": 5,
+        "totalAmount": "219.95",
+        "updatedAt": "2026-12-05T14:09:53.993Z"
+      }
+    },
+    {
+      "key": "14-cart-patch-200",
+      "method": "PATCH",
+      "route": "/api/v1/cart/items/{itemId}",
+      "requestBody": {
+        "quantity": 3
+      },
+      "params": {
+        "itemId": 2
+      },
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"150-EvMZUEGtKk/1t3vpjE/X5ufWvSc\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "336",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:55 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 4,
+            "availableQuantity": 5,
+            "lineTotal": "199.96"
+          },
+          {
+            "id": 2,
+            "productId": 6,
+            "productName": "Pad1",
+            "unitPrice": "19.99",
+            "quantity": 3,
+            "availableQuantity": 3,
+            "lineTotal": "59.97"
+          }
+        ],
+        "itemsCount": 7,
+        "totalAmount": "259.93",
+        "updatedAt": "2026-12-05T14:09:55.687Z"
+      },
+      "image": "assets/14-cart-patch-200.png"
+    },
+    {
+      "key": "15-checkout-201",
+      "method": "POST",
+      "route": "/api/v1/cart/checkout",
+      "params": {},
+      "status": 201,
+      "responseHeaders": {
+        "etag": "W/\"182-xG4iLEiAt53Mgc4LI8xD1T2IJZM\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "386",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:09:58 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "orderNumber": "ZAM-20261205-000001",
+        "status": "PENDING",
+        "itemsCount": 7,
+        "totalAmount": "259.93",
+        "createdAt": "2026-12-05T14:09:58.007Z",
+        "updatedAt": "2026-12-05T14:09:58.007Z",
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 4,
+            "lineTotal": "199.96"
+          },
+          {
+            "id": 2,
+            "productId": 6,
+            "productName": "Pad1",
+            "unitPrice": "19.99",
+            "quantity": 3,
+            "lineTotal": "59.97"
+          }
+        ]
+      },
+      "image": "assets/15-checkout-201.png"
+    },
+    {
+      "key": "16-cart-empty",
+      "method": "GET",
+      "route": "/api/v1/cart",
+      "params": {},
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"5e-qvZvfw8Xmtkqys5f2+vRjNAa3eM\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "94",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:00 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "items": [],
+        "itemsCount": 0,
+        "totalAmount": "0.00",
+        "updatedAt": "2026-12-05T14:09:58.072Z"
+      },
+      "image": "assets/16-cart-empty.png"
+    },
+    {
+      "key": "17-product-after",
+      "method": "GET",
+      "route": "/api/v1/products/{id}",
+      "params": {
+        "id": 5
+      },
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"88-1pZEqJfcLBaIbj9y+qABDIJ/LGA\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "136",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:02 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 5,
+        "name": "Mouse1",
+        "price": "49.99",
+        "quantity": 1,
+        "category": {
+          "id": 1,
+          "name": "Electronics",
+          "minPrice": "10.00",
+          "maxPrice": "100000.00"
+        }
+      },
+      "image": "assets/17-product-after.png"
+    },
+    {
+      "key": "18-checkout-empty-422",
+      "method": "POST",
+      "route": "/api/v1/cart/checkout",
+      "params": {},
+      "status": 422,
+      "responseHeaders": {
+        "etag": "W/\"5c-qii/dkk5sH4uk1ZzbL3QQwowqGI\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "92",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:04 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "statusCode": 422,
+        "message": "Cannot check out an empty cart",
+        "error": "UNPROCESSABLE_ENTITY"
+      },
+      "image": "assets/18-checkout-empty-422.png"
+    },
+    {
+      "key": "19-orders-list",
+      "method": "GET",
+      "route": "/api/v1/orders",
+      "params": {},
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"8e-oARsamVaVf5P16cNXK3+jcrC/Jo\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "142",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:06 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": [
+        {
+          "id": 1,
+          "orderNumber": "ZAM-20261205-000001",
+          "status": "PENDING",
+          "itemsCount": 7,
+          "totalAmount": "259.93",
+          "createdAt": "2026-12-05T14:09:58.007Z"
+        }
+      ],
+      "image": "assets/19-orders-list.png"
+    },
+    {
+      "key": "20-order-details",
+      "method": "GET",
+      "route": "/api/v1/orders/{id}",
+      "params": {
+        "id": 1
+      },
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"182-xG4iLEiAt53Mgc4LI8xD1T2IJZM\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "386",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:08 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "orderNumber": "ZAM-20261205-000001",
+        "status": "PENDING",
+        "itemsCount": 7,
+        "totalAmount": "259.93",
+        "createdAt": "2026-12-05T14:09:58.007Z",
+        "updatedAt": "2026-12-05T14:09:58.007Z",
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 4,
+            "lineTotal": "199.96"
+          },
+          {
+            "id": 2,
+            "productId": 6,
+            "productName": "Pad1",
+            "unitPrice": "19.99",
+            "quantity": 3,
+            "lineTotal": "59.97"
+          }
+        ]
+      },
+      "image": "assets/20-order-details.png"
+    },
+    {
+      "key": "21-complete-200",
+      "method": "POST",
+      "route": "/api/v1/orders/{id}/complete",
+      "params": {
+        "id": 1,
+        "Idempotency-Key": "complete-test-001"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"184-pVABHAzLkZcIeu9I1at5YmWMcks\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "388",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:10 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "orderNumber": "ZAM-20261205-000001",
+        "status": "COMPLETED",
+        "itemsCount": 7,
+        "totalAmount": "259.93",
+        "createdAt": "2026-12-05T14:09:58.007Z",
+        "updatedAt": "2026-12-05T14:10:10.297Z",
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 4,
+            "lineTotal": "199.96"
+          },
+          {
+            "id": 2,
+            "productId": 6,
+            "productName": "Pad1",
+            "unitPrice": "19.99",
+            "quantity": 3,
+            "lineTotal": "59.97"
+          }
+        ]
+      },
+      "image": "assets/21-complete-200.png"
+    },
+    {
+      "key": "22-complete-replay-200",
+      "method": "POST",
+      "route": "/api/v1/orders/{id}/complete",
+      "params": {
+        "id": 1,
+        "Idempotency-Key": "complete-test-001"
+      },
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"184-pVABHAzLkZcIeu9I1at5YmWMcks\"",
+        "connection": "keep-alive",
+        "idempotent-replayed": "true",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "388",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:12 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "id": 1,
+        "orderNumber": "ZAM-20261205-000001",
+        "status": "COMPLETED",
+        "itemsCount": 7,
+        "totalAmount": "259.93",
+        "createdAt": "2026-12-05T14:09:58.007Z",
+        "updatedAt": "2026-12-05T14:10:10.297Z",
+        "items": [
+          {
+            "id": 1,
+            "productId": 5,
+            "productName": "Mouse1",
+            "unitPrice": "49.99",
+            "quantity": 4,
+            "lineTotal": "199.96"
+          },
+          {
+            "id": 2,
+            "productId": 6,
+            "productName": "Pad1",
+            "unitPrice": "19.99",
+            "quantity": 3,
+            "lineTotal": "59.97"
+          }
+        ]
+      },
+      "image": "assets/22-complete-replay-200.png"
+    },
+    {
+      "key": "23-complete-other-key-422",
+      "method": "POST",
+      "route": "/api/v1/orders/{id}/complete",
+      "params": {
+        "id": 1,
+        "Idempotency-Key": "complete-test-002"
+      },
+      "status": 422,
+      "responseHeaders": {
+        "etag": "W/\"74-CnfR/78hkRuAMlsea5QdRiGayZo\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "116",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:14 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": {
+        "statusCode": 422,
+        "message": "Order status cannot change from COMPLETED to COMPLETED",
+        "error": "UNPROCESSABLE_ENTITY"
+      },
+      "image": "assets/23-complete-other-key-422.png"
+    },
+    {
+      "key": "25-notifications-sent",
+      "method": "GET",
+      "route": "/api/v1/notifications",
+      "params": {},
+      "status": 200,
+      "responseHeaders": {
+        "etag": "W/\"2c4-A7tcUnxddL5wFT7dPda7t+J9YIQ\"",
+        "connection": "keep-alive",
+        "access-control-allow-origin": "http://localhost:5173",
+        "content-length": "708",
+        "keep-alive": "timeout=5",
+        "date": "Sat, 05 Dec 2026 14:10:16 GMT",
+        "content-type": "application/json; charset=utf-8",
+        "x-powered-by": "Express",
+        "vary": "Origin"
+      },
+      "responseBody": [
+        {
+          "id": 1,
+          "content": "Order ZAM-20261205-000001 has been completed. Items: 7. Total: 259.93 PLN. Status: COMPLETED. Completed by the customer.",
+          "channel": "EMAIL",
+          "recipient": "jan.kowalski@example.com",
+          "scheduledAt": "2026-12-05T14:10:11.313Z",
+          "timezone": "UTC",
+          "status": "SENT",
+          "createdAt": "2026-12-05T14:10:10.297Z",
+          "idempotencyKey": "order-1-completed-email"
+        },
+        {
+          "id": 2,
+          "content": "Order ZAM-20261205-000001 has been completed. Items: 7. Total: 259.93 PLN. Status: COMPLETED. Completed by the customer.",
+          "channel": "PUSH",
+          "recipient": "ztp-zamowienia-mxahnngn",
+          "scheduledAt": "2026-12-05T14:10:11.313Z",
+          "timezone": "UTC",
+          "status": "SENT",
+          "createdAt": "2026-12-05T14:10:10.297Z",
+          "idempotencyKey": "order-1-completed-push"
+        }
+      ],
+      "image": "assets/25-notifications-sent.png"
+    }
+  ],
+  "screens": [
+    {
+      "key": "docs-identity",
+      "url": "http://127.0.0.1:8000/identity-docs",
+      "image": "assets/docs-identity.png"
+    },
+    {
+      "key": "docs-cart",
+      "url": "http://127.0.0.1:8000/cart-docs",
+      "image": "assets/docs-cart.png"
+    },
+    {
+      "key": "mailhog-message",
+      "url": "http://localhost:8025",
+      "image": "assets/mailhog-message.png"
+    },
+    {
+      "key": "ntfy-topic",
+      "url": "http://localhost:8088/ztp-zamowienia-mxahnngn",
+      "image": "assets/ntfy-topic.png"
+    }
+  ],
+  "db": {
+    "users": [
+      {
+        "id": 1,
+        "email": "jan.kowalski@example.com",
+        "password_hash": "cc31d592414fc3b0ea7d0f8fd549093f$31334f68ec0ba90c9b5f49654e5e70adc8995faa2e34e7f8d52d3417d81a7c6e",
+        "is_active": true
+      },
+      {
+        "id": 2,
+        "email": "anna.nowak@example.com",
+        "password_hash": "6d0f4be97da28525be18710592159703$0720b39c7f43d9622720dd377ad89a4dccbedbd11eb1e8cd5c78f977ee2f8add",
+        "is_active": true
+      }
+    ],
+    "sessionsAfterLoginA": [
+      {
+        "id": 1,
+        "user_id": 1,
+        "token": "H90Q5m7gKU",
+        "created_at": "2026-12-05T14:09:30.506Z",
+        "last_used_at": "2026-12-05T14:09:30.498Z"
+      }
+    ],
+    "sessionsAfterMe": [
+      {
+        "id": 1,
+        "user_id": 1,
+        "token": "H90Q5m7gKU",
+        "created_at": "2026-12-05T14:09:30.506Z",
+        "last_used_at": "2026-12-05T14:09:34.344Z"
+      }
+    ],
+    "sessionsAfterLoginB": [
+      {
+        "id": 2,
+        "user_id": 2,
+        "token": "c7enh0oGej",
+        "created_at": "2026-12-05T14:09:36.362Z",
+        "last_used_at": "2026-12-05T14:09:36.357Z"
+      }
+    ],
+    "processedCommands": [
+      {
+        "id": 1,
+        "command_name": "CompleteOrderCommand",
+        "idempotency_key": "complete-test-001",
+        "user_id": 1,
+        "order_id": 1,
+        "created_at": "2026-12-05T14:10:10.297Z"
+      }
+    ],
+    "processedCommandsAfterReplay": [
+      {
+        "count": 1
+      }
+    ]
+  },
+  "cookieA": {
+    "name": "auth_token",
+    "value": "H90Q5m7gKUsha9uYhMRUmQEMaKpm76SXFOhXm3C-7R0",
+    "domain": "127.0.0.1",
+    "path": "/",
+    "expires": 1796481570.515251,
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  "cookieAfterLogout": null,
+  "products": {
+    "mouse": {
+      "id": 5,
+      "name": "Mouse1",
+      "price": "49.99",
+      "quantity": 5,
+      "category": {
+        "id": 1,
+        "name": "Electronics",
+        "minPrice": "10.00",
+        "maxPrice": "100000.00"
+      }
+    },
+    "pad": {
+      "id": 6,
+      "name": "Pad1",
+      "price": "19.99",
+      "quantity": 3,
+      "category": {
+        "id": 1,
+        "name": "Electronics",
+        "minPrice": "10.00",
+        "maxPrice": "100000.00"
+      }
+    }
+  },
+  "notifications": [
+    {
+      "id": 1,
+      "content": "Order ZAM-20261205-000001 has been completed. Items: 7. Total: 259.93 PLN. Status: COMPLETED. Completed by the customer.",
+      "channel": "EMAIL",
+      "recipient": "jan.kowalski@example.com",
+      "scheduledAt": "2026-12-05T14:10:11.313Z",
+      "timezone": "UTC",
+      "status": "SENT",
+      "createdAt": "2026-12-05T14:10:10.297Z",
+      "idempotencyKey": "order-1-completed-email"
+    },
+    {
+      "id": 2,
+      "content": "Order ZAM-20261205-000001 has been completed. Items: 7. Total: 259.93 PLN. Status: COMPLETED. Completed by the customer.",
+      "channel": "PUSH",
+      "recipient": "ztp-zamowienia-mxahnngn",
+      "scheduledAt": "2026-12-05T14:10:11.313Z",
+      "timezone": "UTC",
+      "status": "SENT",
+      "createdAt": "2026-12-05T14:10:10.297Z",
+      "idempotencyKey": "order-1-completed-push"
+    }
+  ],
+  "basketTests": [
+    "✔ registration and login set a session cookie that identifies the user (1882.7398ms)",
+    "✔ the cart adds products with quantities, merges repeated adds and enforces stock (417.2823ms)",
+    "✔ checkout creates a PENDING order with a number and snapshot, lowers the stock and empties the cart (518.2946ms)",
+    "✔ completing an order changes its status to COMPLETED (402.5149ms)",
+    "✔ the same Idempotency-Key returns the order again without executing the command twice (388.3553ms)",
+    "✔ a completed order cannot be completed again with a different Idempotency-Key (521.7274ms)",
+    "✔ the Idempotency-Key is required and cannot be reused for another order (968.4562ms)",
+    "✔ completing an order creates EMAIL and PUSH notifications that the worker delivers (1769.1109ms)",
+    "ℹ tests 8",
+    "ℹ pass 8",
+    "ℹ fail 0",
+    "ℹ duration_ms 15660.0421"
+  ]
+}

@@ -1,0 +1,177 @@
+
+> ztp-products-api@1.0.0 test:basket
+> npm run build && node --test test/basket.e2e.test.mjs
+
+
+> ztp-products-api@1.0.0 build
+> nest build
+
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [NestFactory] Starting Nest application...
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [InstanceLoader] AppModule dependencies initialized +55ms
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [InstanceLoader] DatabaseModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [InstanceLoader] TypeOrmModule dependencies initialized +1ms
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [InstanceLoader] LifecycleModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [InstanceLoader] OpenApiModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [InstanceLoader] ConfigHostModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:53     LOG [InstanceLoader] ConfigModule dependencies initialized +4ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +697ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] ProductsPersistenceModule dependencies initialized +2ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] CategoriesModule dependencies initialized +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] ProductHistoryModule dependencies initialized +3ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] NotificationsModule dependencies initialized +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] IdentityModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] ProductsModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] CartModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [InstanceLoader] OrdersModule dependencies initialized +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RoutesResolver] ProductHistoryController {/api/v1/products/:id/history}: +222ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/products/:id/history, GET} route +6ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RoutesResolver] ProductsController {/api/v1/products}: +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/products, GET} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/products/:id, GET} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/products, POST} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/products/:id, PUT} route +2ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/products/:id, PATCH} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/products/:id, DELETE} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RoutesResolver] NotificationsController {/api/v1/notifications}: +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/notifications, POST} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/notifications/process-ready, POST} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/notifications/:id/send-now, POST} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/notifications, GET} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/notifications/:id, GET} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/notifications/:id/status, PATCH} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RoutesResolver] NotificationsMetricsController {/api/v1/metrics}: +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/metrics, GET} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RoutesResolver] IdentityController {/api/v1/auth}: +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/auth/register, POST} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/auth/login, POST} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/auth/me, GET} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/auth/logout, POST} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RoutesResolver] CartController {/api/v1/cart}: +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/cart, GET} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/cart/items, POST} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/cart/items/:itemId, PATCH} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/cart/items/:itemId, DELETE} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/cart/checkout, POST} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RoutesResolver] OrdersController {/api/v1/orders}: +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/orders, GET} route +1ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/orders/:id, GET} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [RouterExplorer] Mapped {/api/v1/orders/:id/complete, POST} route +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [LifecycleService] Lifecycle module initialized
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [NotificationWorker] Notification worker started; interval 200 ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [LifecycleService] Application initialized; preparing to listen for requests
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [NestApplication] Nest application successfully started +0ms
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [IdentityService] Registered user 1
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [IdentityService] User 1 logged in
+✔ registration and login set a session cookie that identifies the user (1882.7398ms)
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [IdentityService] Registered user 2
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [IdentityService] User 2 logged in
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [ProductsService] Created product with ID 5
+[Nest] 36840  - 05.12.2026, 15:10:54     LOG [CartService] Cart 1: +2 × product 5
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [CartService] Cart 1: +3 × product 5
+✔ the cart adds products with quantities, merges repeated adds and enforces stock (417.2823ms)
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [IdentityService] Registered user 3
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [IdentityService] User 3 logged in
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [ProductsService] Created product with ID 6
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [ProductsService] Created product with ID 7
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [CartService] Cart 5: +2 × product 6
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [CartService] Cart 5: +3 × product 7
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [CheckoutHandler] User 3 checked out cart 5 as order ZAM-20261205-000001
+[Nest] 36840  - 05.12.2026, 15:10:55   DEBUG [ProductsService] Fetching product with ID 6
+[Nest] 36840  - 05.12.2026, 15:10:55   DEBUG [ProductsService] Fetching product with ID 7
+✔ checkout creates a PENDING order with a number and snapshot, lowers the stock and empties the cart (518.2946ms)
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [IdentityService] Registered user 4
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [IdentityService] User 4 logged in
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [ProductsService] Created product with ID 8
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [ProductsService] Created product with ID 9
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [CartService] Cart 10: +2 × product 8
+[Nest] 36840  - 05.12.2026, 15:10:55     LOG [CartService] Cart 10: +3 × product 9
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CheckoutHandler] User 4 checked out cart 10 as order ZAM-20261205-000002
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [NotificationsService] Created notification with ID 1 scheduled at 2026-12-05T14:10:57.089Z
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [NotificationsService] Created notification with ID 2 scheduled at 2026-12-05T14:10:57.089Z
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CompleteOrderHandler] Order ZAM-20261205-000002 completed (Idempotency-Key complete-cf69c42e-2)
+✔ completing an order changes its status to COMPLETED (402.5149ms)
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [IdentityService] Registered user 5
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [IdentityService] User 5 logged in
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [ProductsService] Created product with ID 10
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [ProductsService] Created product with ID 11
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CartService] Cart 13: +2 × product 10
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CartService] Cart 13: +3 × product 11
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CheckoutHandler] User 5 checked out cart 13 as order ZAM-20261205-000003
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [NotificationsService] Created notification with ID 3 scheduled at 2026-12-05T14:10:57.440Z
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [NotificationsService] Created notification with ID 4 scheduled at 2026-12-05T14:10:57.440Z
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CompleteOrderHandler] Order ZAM-20261205-000003 completed (Idempotency-Key complete-cf69c42e-3)
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CompleteOrderHandler] Idempotent replay of CompleteOrderCommand for order ZAM-20261205-000003
+✔ the same Idempotency-Key returns the order again without executing the command twice (388.3553ms)
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [IdentityService] Registered user 6
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [IdentityService] User 6 logged in
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [ProductsService] Created product with ID 12
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [ProductsService] Created product with ID 13
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CartService] Cart 16: +2 × product 12
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CartService] Cart 16: +3 × product 13
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CheckoutHandler] User 6 checked out cart 16 as order ZAM-20261205-000004
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [NotificationsService] Created notification with ID 5 scheduled at 2026-12-05T14:10:57.963Z
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [NotificationsService] Created notification with ID 6 scheduled at 2026-12-05T14:10:57.963Z
+[Nest] 36840  - 05.12.2026, 15:10:56     LOG [CompleteOrderHandler] Order ZAM-20261205-000004 completed (Idempotency-Key first-cf69c42e-4)
+✔ a completed order cannot be completed again with a different Idempotency-Key (521.7274ms)
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [IdentityService] Registered user 7
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [IdentityService] User 7 logged in
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [ProductsService] Created product with ID 14
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [ProductsService] Created product with ID 15
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [CartService] Cart 19: +2 × product 14
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationsService] Notification 1 (EMAIL) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationsService] Notification 2 (PUSH) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [CartService] Cart 19: +3 × product 15
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationWorker] Processed 2 due notification(s)
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [CheckoutHandler] User 7 checked out cart 19 as order ZAM-20261205-000005
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationsService] Created notification with ID 7 scheduled at 2026-12-05T14:10:58.530Z
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationsService] Created notification with ID 8 scheduled at 2026-12-05T14:10:58.530Z
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [CompleteOrderHandler] Order ZAM-20261205-000005 completed (Idempotency-Key shared-cf69c42e)
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [IdentityService] Registered user 8
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationsService] Notification 3 (EMAIL) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [IdentityService] User 8 logged in
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationsService] Notification 4 (PUSH) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [NotificationWorker] Processed 2 due notification(s)
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [ProductsService] Created product with ID 16
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [ProductsService] Created product with ID 17
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [CartService] Cart 22: +2 × product 16
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [CartService] Cart 22: +3 × product 17
+[Nest] 36840  - 05.12.2026, 15:10:57     LOG [CheckoutHandler] User 8 checked out cart 22 as order ZAM-20261205-000006
+✔ the Idempotency-Key is required and cannot be reused for another order (968.4562ms)
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [IdentityService] Registered user 9
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [IdentityService] User 9 logged in
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationsService] Notification 5 (EMAIL) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [ProductsService] Created product with ID 18
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationsService] Notification 6 (PUSH) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationWorker] Processed 2 due notification(s)
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [ProductsService] Created product with ID 19
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [CartService] Cart 25: +2 × product 18
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [CartService] Cart 25: +3 × product 19
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [CheckoutHandler] User 9 checked out cart 25 as order ZAM-20261205-000007
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationsService] Created notification with ID 9 scheduled at 2026-12-05T14:10:59.396Z
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationsService] Created notification with ID 10 scheduled at 2026-12-05T14:10:59.396Z
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [CompleteOrderHandler] Order ZAM-20261205-000007 completed (Idempotency-Key notify-cf69c42e-7)
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationsService] Notification 7 (EMAIL) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationsService] Notification 8 (PUSH) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:58     LOG [NotificationWorker] Processed 2 due notification(s)
+[Nest] 36840  - 05.12.2026, 15:10:59     LOG [NotificationsService] Notification 9 (EMAIL) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:59     LOG [NotificationsService] Notification 10 (PUSH) is SENT
+[Nest] 36840  - 05.12.2026, 15:10:59     LOG [NotificationWorker] Processed 2 due notification(s)
+[Nest] 36840  - 05.12.2026, 15:10:59     LOG [LifecycleService] Application teardown started
+[Nest] 36840  - 05.12.2026, 15:10:59     LOG [LifecycleService] Shutdown requested (app.close()); draining HTTP requests before releasing resources
+[Nest] 36840  - 05.12.2026, 15:10:59     LOG [LifecycleService] HTTP server closed (app.close()); running resource shutdown hooks
+✔ completing an order creates EMAIL and PUSH notifications that the worker delivers (1769.1109ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15660.0421

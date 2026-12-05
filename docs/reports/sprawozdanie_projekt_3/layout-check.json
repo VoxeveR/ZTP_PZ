@@ -1,0 +1,122 @@
+[
+  {
+    "page": 1,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 315,
+    "start": "SPRAWOZDANIE\n\nProjekt 3\n\nKoszyk zakupów\nz kontami użytkowników i zamówieniami\n\nPiotr Ziętek\n\nNr albumu 148585   •   Grupa SiRR\n\nEt",
+    "end": "sje i cookie, PBKDF2, koszyk, checkout, Command Pattern,\nCQRS, maszyna stanów, idempotencja i powiadomienia\n\nNestJS • TypeScript • PostgreSQL • MailHog • ntfy\n\n05.12.2026"
+  },
+  {
+    "page": 2,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 1525,
+    "start": "1. Wstęp\n\nCelem projektu jest rozbudowa sklepu z Projektów 1 i 2 o konta użytkowników, koszyk zakupów i zamówienia. Użytkownik rej",
+    "end": "m powiadomień co 5 s, a przeglądarka wykonywała kolejne operacje w Swagger UI. Ilustracje łączą nagłówek operacji z wykonaną odpowiedzią; treści odpowiedzi nie zmieniano."
+  },
+  {
+    "page": 3,
+    "width": 793.71875,
+    "height": 1593.796875,
+    "characters": 2380,
+    "start": "2. Opis dodanych do struktury projektu modułów - moduł identity oraz cart\n\nProjekt jest zorganizowany według vertical slicing: każ",
+    "end": "owanie, aktualny użytkownik i wylogowanie.\n\nRysunek 2. Podstrona /cart-docs - koszyk, checkout, historia i zakończenie zamówień. Kłódka oznacza wymagane ciasteczko sesji."
+  },
+  {
+    "page": 4,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 1488,
+    "start": "2.1. Główne założenia projektu oraz zależności między modułami\n\nRysunek 3. Moduły Projektu 3 i ich zależności.\n\nZależność\n\n\t\n\nNa c",
+    "end": "e rzucane przez serwisy są tłumaczone na kody HTTP przez filtr każdego modułu: walidacja 422, konflikt 409, brak powiązanego obiektu 400, brak zasobu 404, brak sesji 401."
+  },
+  {
+    "page": 5,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 940,
+    "start": "3. Model użytkownika i sesji\n\nUżytkownik jest zapisany w tabeli users (e-mail, hash hasła, imię, nazwisko, flaga is_active), a każ",
+    "end": "asha.\n\nRysunek 5. POST /auth/register - HTTP 422, hasło bez wielkiej litery.\n\nRysunek 6. POST /auth/register - HTTP 409, ten sam e-mail zapisany innymi wielkimi literami."
+  },
+  {
+    "page": 6,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 2176,
+    "start": "3.1. Hashowanie hasła i zastosowany algorytm\n\nHasło nigdy nie jest zapisywane w jawnej postaci. Zwykły skrót SHA-256 jest zbyt szy",
+    "end": "ebiegu: hash użytkownika jan.kowalski@example.com w bazie ma postać cc31d592414f…$31334f68ec0b… (32 znaki hex saltu i 64 znaki hex klucza). Drugi użytkownik ma inny salt."
+  },
+  {
+    "page": 7,
+    "width": 793.71875,
+    "height": 1812.84375,
+    "characters": 1754,
+    "start": "3.2. Obsługa ciasteczka\n\nPo poprawnym POST /auth/login serwer tworzy wiersz w user_sessions z losowym tokenem (32 bajty) i ustawia",
+    "end": " w przeszłości). Kolejne GET /auth/me kończy się 401.\n\nRysunek 10. POST /auth/logout - HTTP 204.\n\nRysunek 11. GET /auth/me po wylogowaniu - HTTP 401, brak aktywnej sesji."
+  },
+  {
+    "page": 8,
+    "width": 793.71875,
+    "height": 1318.484375,
+    "characters": 2740,
+    "start": "3.3. Nadpisywanie, wygasanie i przedłużanie sesji\n\nNadpisywanie sesji. Jeśli przeglądarka wysyła jeszcze ciasteczko poprzedniej se",
+    "end": "e zwrócił 401, a żądania co 20 s utrzymały sesję przez ponad minutę. Odpowiedź „Session expired” serwer zwraca klientowi, który zachował ciasteczko dłużej niż trwa sesja."
+  },
+  {
+    "page": 9,
+    "width": 793.71875,
+    "height": 1859.84375,
+    "characters": 1522,
+    "start": "4. Koszyk produktów\n\nKoszyk jest tworzony automatycznie przy pierwszym użyciu (jeden na użytkownika). Pozycja koszyka wskazuje pro",
+    "end": " POST /cart/items - HTTP 400, ilość 1.5 nie jest liczbą całkowitą.\n\nRysunek 17. PATCH /cart/items/{itemId} - HTTP 200, zmiana ilości Pad1 na 3 i przeliczona suma koszyka."
+  },
+  {
+    "page": 10,
+    "width": 793.71875,
+    "height": 2389.984375,
+    "characters": 3256,
+    "start": "4.1. Zatwierdzenie koszyka (checkout)\n\nPOST /cart/checkout zamienia koszyk w zamówienie. Jedno żądanie HTTP uruchamia kilka kroków",
+    "end": "id} szczegóły z pozycjami. Zamówienie innego użytkownika jest raportowane jako nieistniejące (404).\n\nRysunek 21. GET /orders - historia zamówień zalogowanego użytkownika."
+  },
+  {
+    "page": 11,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 1733,
+    "start": "4.2. Command Pattern\n\nCommand Pattern oddziela opis operacji (co ma zostać zrobione) od kodu, który ją wykonuje [3]. Command jest ",
+    "end": "\n}\n\nProjekt nie używa Command Busa (warstwy, która sama dobiera handler do commandu). Przy dwóch commandach bezpośrednie wywołanie handlera jest prostsze i czytelniejsze."
+  },
+  {
+    "page": 12,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 1641,
+    "start": "4.3. CQRS, maszyna stanów, idempotencja i powiadomienia\n\nCQRS (Command Query Responsibility Segregation) rozdziela operacje odczyt",
+    "end": "  }\n\n}\n\nNiedozwolone przejście (np. COMPLETED → COMPLETED) kończy się 422. Kolumna status ma też ograniczenie CHECK w bazie, które odrzuca wartości spoza trzech statusów."
+  },
+  {
+    "page": 13,
+    "width": 793.71875,
+    "height": 3561.6875,
+    "characters": 3366,
+    "start": "4.3.2. Zakończenie zamówienia i idempotencja\n\nPOST /orders/{id}/complete wymaga nagłówka Idempotency-Key, czyli identyfikatora ope",
+    "end": "ienia, status SENT.\n\nRysunek 28. MailHog - e-mail o zakończeniu zamówienia wysłany przez worker.\n\nRysunek 29. ntfy - powiadomienie PUSH na topicu ztp-zamowienia-mxahnngn."
+  },
+  {
+    "page": 14,
+    "width": 793.71875,
+    "height": 1243.4375,
+    "characters": 2638,
+    "start": "5. Testy integracyjne\n\nOdpowiednikiem pliku test_basket.py z instrukcji jest backend/test/basket.e2e.test.mjs, uruchamiany polecen",
+    "end": "wiadomienia, koszyk i zamówienia) przechodzi również w kontenerze (npm run test:docker). Powiadomienia powstałe po zakończeniu zamówienia pokazują zrzuty w punkcie 4.3.2."
+  },
+  {
+    "page": 15,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 806,
+    "start": "Bibliografia\n\n[1] RFC 8018 - PKCS #5: Password-Based Cryptography Specification (PBKDF2): https://www.rfc-editor.org/rfc/rfc8018\n\n",
+    "end": "WASP - Password Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html\n\n[8] NestJS - Guards: https://docs.nestjs.com/guards"
+  }
+]

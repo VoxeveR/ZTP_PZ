@@ -1,0 +1,62 @@
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +52ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDatabaseModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mLifecycleModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mOpenApiModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +5ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +423ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProductsPersistenceModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCategoriesModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProductHistoryModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIdentityModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProductsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCartModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 39144  - [39m05.12.2026, 15:09:14 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mOrdersModule dependencies initialized[39m[38;5;3m +0ms[39m
+docs-identity: http://127.0.0.1:8000/identity-docs
+docs-cart: http://127.0.0.1:8000/cart-docs
+01-register-201: HTTP 201
+02-register-weak-422: HTTP 422
+03-register-duplicate-409: HTTP 409
+register-b: HTTP 201
+04-login-200: HTTP 200
+05-cookie: table
+06-me-200: HTTP 200
+07-login-b-override: HTTP 200
+08-sessions: table
+09-logout-204: HTTP 204
+10-me-401: HTTP 401
+login-a: HTTP 200
+product-mouse: HTTP 201
+product-pad: HTTP 201
+11-cart-add-201: HTTP 201
+11-cart-add-again-201: HTTP 201
+12-cart-over-422: HTTP 422
+13-cart-float-400: HTTP 400
+cart-add-pad: HTTP 201
+14-cart-patch-200: HTTP 200
+15-checkout-201: HTTP 201
+16-cart-empty: HTTP 200
+17-product-after: HTTP 200
+18-checkout-empty-422: HTTP 422
+19-orders-list: HTTP 200
+20-order-details: HTTP 200
+21-complete-200: HTTP 200
+22-complete-replay-200: HTTP 200
+23-complete-other-key-422: HTTP 422
+24-processed-commands: table
+25-notifications-sent: HTTP 200
+mailhog-message: http://localhost:8025
+ntfy-topic: http://localhost:8088/ztp-zamowienia-mxahnngn
+(node:39144) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+26-test-basket: table
