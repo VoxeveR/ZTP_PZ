@@ -1,11 +1,14 @@
 import { applyDecorators } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
+  ApiConflictResponse,
+  ApiHeader,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
   ApiParam,
   ApiTags,
+  ApiUnprocessableEntityResponse,
 } from '@nestjs/swagger';
 import { ApiSession } from '../identity/identity.openapi';
 import { OrderListItemDto, OrderResponseDto } from './order-response.dto';
@@ -37,5 +40,29 @@ export function ApiGetOrder() {
     }),
     ApiOrderId(),
     ApiOkResponse({ type: OrderResponseDto }),
+  );
+}
+
+export function ApiCompleteOrder() {
+  return applyDecorators(
+    ApiOperation({
+      summary: 'Complete an order (command, idempotent)',
+      description:
+        'CompleteOrderCommand → CompleteOrderHandler. Changes the status PENDING → COMPLETED, saves the command ' +
+        'in processed_commands and creates EMAIL (to your address) and PUSH notifications that the worker sends. ' +
+        'Repeating the request with the same Idempotency-Key returns the order again (header ' +
+        'Idempotent-Replayed: true) without changing anything or creating notifications. A new key for an order ' +
+        'that is not PENDING is rejected by the state machine (422). A missing or malformed key returns 400.',
+    }),
+    ApiOrderId(),
+    ApiHeader({
+      name: 'Idempotency-Key',
+      required: true,
+      // No `example`: Swagger UI would pre-fill it, so every request would reuse the same key.
+      description: 'Client operation ID, 1-255 visible ASCII characters, e.g. complete-order-1-001.',
+    }),
+    ApiOkResponse({ type: OrderResponseDto, description: 'Order completed, or a replay with the same key' }),
+    ApiConflictResponse({ description: 'The Idempotency-Key was already used for a different order' }),
+    ApiUnprocessableEntityResponse({ description: 'Transition not allowed: the order is not PENDING' }),
   );
 }

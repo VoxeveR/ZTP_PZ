@@ -9,6 +9,7 @@ import { IndexReadyNotifications1790000004000 } from './migrations/1790000004000
 import { AddNotificationIdempotencyKey1790000005000 } from './migrations/1790000005000-add-notification-idempotency-key';
 import { CreateUsers1790000006000 } from './migrations/1790000006000-create-users';
 import { CreateCartsAndOrders1790000007000 } from './migrations/1790000007000-create-carts-and-orders';
+import { CreateProcessedCommands1790000008000 } from './migrations/1790000008000-create-processed-commands';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { CreateCartsAndOrders1790000007000 } from './migrations/1790000007000-cr
           AddNotificationIdempotencyKey1790000005000,
           CreateUsers1790000006000,
           CreateCartsAndOrders1790000007000,
+          CreateProcessedCommands1790000008000,
         ],
         migrationsRun: true,
         retryAttempts: 3,

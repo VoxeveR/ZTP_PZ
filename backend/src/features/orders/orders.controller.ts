@@ -1,29 +1,76 @@
-import { Controller, Get, Param, UseFilters, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Headers,
+  HttpCode,
+  HttpStatus,
+  Param,
+  Post,
+  Res,
+  UseFilters,
+  UseGuards,
+} from '@nestjs/common';
 import { SessionAuthGuard } from '../identity/session-auth.guard';
 import { CurrentUser } from '../identity/current-user.decorator';
 import { User } from '../identity/user.entity';
-import { OrdersService } from './orders.service';
+import { OrdersQueryService } from './orders-query.service';
+import { CompleteOrderHandler } from './complete-order.handler';
+import { CompleteOrderCommand } from './complete-order.command';
 import { OrderListItemDto, OrderResponseDto } from './order-response.dto';
 import { OrderIdPipe } from './order-id.pipe';
+import { parseRequiredIdempotencyKey } from './idempotency-key';
 import { OrderExceptionFilter } from './order-exception.filter';
-import { ApiGetOrder, ApiListOrders, ApiOrders } from './orders.openapi';
+import { ApiCompleteOrder, ApiGetOrder, ApiListOrders, ApiOrders } from './orders.openapi';
 
+// The response method used to mark an idempotent replay (Express response).
+interface ReplayableResponse {
+  setHeader(name: string, value: string): unknown;
+}
+
+/** CQRS: GET endpoints use the query service, POST endpoints build a command for its handler. */
 @ApiOrders()
 @Controller('orders')
 @UseGuards(SessionAuthGuard)
 @UseFilters(OrderExceptionFilter)
 export class OrdersController {
-  constructor(private readonly orders: OrdersService) {}
+  constructor(
+    private readonly queries: OrdersQueryService,
+    private readonly completeOrderHandler: CompleteOrderHandler,
+  ) {}
 
   @Get()
   @ApiListOrders()
   findAll(@CurrentUser() user: User): Promise<OrderListItemDto[]> {
-    return this.orders.findAll(user.id);
+    return this.queries.findAll(user.id);
   }
 
   @Get(':id')
   @ApiGetOrder()
   findById(@CurrentUser() user: User, @Param('id', OrderIdPipe) id: number): Promise<OrderResponseDto> {
-    return this.orders.findById(user.id, id);
+    return this.queries.findById(user.id, id);
+  }
+
+  @Post(':id/complete')
+  @HttpCode(HttpStatus.OK)
+  @ApiCompleteOrder()
+  async complete(
+    @CurrentUser() user: User,
+    @Param('id', OrderIdPipe) id: number,
+    @Headers('idempotency-key') idempotencyKeyHeader: string | undefined,
+    @Res({ passthrough: true }) response: ReplayableResponse,
+  ): Promise<OrderResponseDto> {
+    const command = new CompleteOrderCommand(
+      user.id,
+      id,
+      parseRequiredIdempotencyKey(idempotencyKeyHeader),
+      user.email,
+      'API',
+      true,
+      true,
+      'Completed by the customer.',
+    );
+    const result = await this.completeOrderHandler.execute(command);
+    if (result.replayed) response.setHeader('Idempotent-Replayed', 'true');
+    return result.order;
   }
 }

@@ -19,6 +19,7 @@
     "test:required": "npm run test:history",
     "test:lifecycle": "npm run build && node --test test/lifecycle.e2e.test.mjs",
     "test:notifications": "npm run build && node --test test/notifications.e2e.test.mjs",
+    "test:basket": "npm run build && node --test test/basket.e2e.test.mjs",
     "test:docker:build": "docker build --target test -t ztp-products-api-test .",
     "test:docker:run": "docker run --rm --network ztp_default --env DB_HOST=postgres --env SMTP_HOST=mailhog --env NTFY_URL=http://ntfy --env MAILHOG_API_URL=http://mailhog:8025 --env NO_COLOR=1 ztp-products-api-test",
     "test:docker": "npm run test:docker:build && npm run test:docker:run",

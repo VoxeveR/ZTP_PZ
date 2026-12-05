@@ -54,28 +54,37 @@ export class NotificationsService {
   /**
    * Creates a PENDING notification. With a client Idempotency-Key, a repeated request returns the
    * notification created by the first one (`replayed: true`) instead of creating another.
+   * With `manager`, the notification is created inside the caller's transaction (e.g. completing an order).
    */
-  async create(payload: NotificationCreateDto, idempotencyKey?: string): Promise<NotificationCreateResult> {
+  async create(
+    payload: NotificationCreateDto,
+    idempotencyKey?: string,
+    manager?: EntityManager,
+  ): Promise<NotificationCreateResult> {
     if (idempotencyKey) {
-      const existing = await this.notifications.findByIdempotencyKey(idempotencyKey);
+      const existing = await this.notifications.findByIdempotencyKey(idempotencyKey, manager);
       if (existing) return this.replay(existing, payload);
     }
     const scheduledAt = this.validate(payload);
     try {
-      const notification = await this.notifications.create({
-        content: payload.content,
-        channel: payload.channel,
-        recipient: payload.recipient,
-        scheduledAt,
-        timezone: payload.timezone,
-        status: NotificationStatus.PENDING,
-        idempotencyKey: idempotencyKey ?? generateIdempotencyKey(),
-      });
+      const notification = await this.notifications.create(
+        {
+          content: payload.content,
+          channel: payload.channel,
+          recipient: payload.recipient,
+          scheduledAt,
+          timezone: payload.timezone,
+          status: NotificationStatus.PENDING,
+          idempotencyKey: idempotencyKey ?? generateIdempotencyKey(),
+        },
+        manager,
+      );
       this.logger.log(`Created notification with ID ${notification.id} scheduled at ${scheduledAt.toISOString()}`);
       return { notification: toNotificationResponse(notification), replayed: false };
     } catch (error) {
       // Two requests with the same key passed the lookup at once: the one that lost the insert replays the winner.
-      if (idempotencyKey && isUniqueViolation(error)) {
+      // Inside a caller's transaction the failed INSERT has aborted it, so the error is passed on instead.
+      if (idempotencyKey && !manager && isUniqueViolation(error)) {
         const existing = await this.notifications.findByIdempotencyKey(idempotencyKey);
         if (existing) return this.replay(existing, payload);
       }

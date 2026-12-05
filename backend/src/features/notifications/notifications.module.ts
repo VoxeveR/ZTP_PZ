@@ -21,5 +21,7 @@ import { NotificationsMetricsController } from './notifications-metrics.controll
     NotificationDispatcher,
     NotificationWorker,
   ],
+  // Orders create EMAIL and PUSH notifications when an order is completed.
+  exports: [NotificationsService],
 })
 export class NotificationsModule {}

@@ -37,8 +37,8 @@ export class NotificationsRepository {
     });
   }
 
-  findByIdempotencyKey(idempotencyKey: string): Promise<Notification | null> {
-    return this.notifications.findOne({ where: { idempotencyKey } });
+  findByIdempotencyKey(idempotencyKey: string, manager?: EntityManager): Promise<Notification | null> {
+    return (manager?.getRepository(Notification) ?? this.notifications).findOne({ where: { idempotencyKey } });
   }
 
   /** One row per (status, channel) pair that has notifications; used by /metrics. */
@@ -63,8 +63,9 @@ export class NotificationsRepository {
     return rows.map((row) => row.id);
   }
 
-  create(values: NotificationValues): Promise<Notification> {
-    return this.notifications.save(this.notifications.create(values));
+  create(values: NotificationValues, manager?: EntityManager): Promise<Notification> {
+    const notifications = manager?.getRepository(Notification) ?? this.notifications;
+    return notifications.save(notifications.create(values));
   }
 
   save(notification: Notification, manager: EntityManager): Promise<Notification> {

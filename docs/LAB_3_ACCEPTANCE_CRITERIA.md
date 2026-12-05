@@ -68,3 +68,74 @@ POST /api/v1/cart/items
 ```
 
 Następnie `POST /api/v1/cart/checkout` zwraca 201 z `"orderNumber": "ZAM-20261205-000001"`, `"status": "PENDING"` i pozycjami; `GET /api/v1/products/1` pokazuje stan magazynu mniejszy o 2, a `GET /api/v1/cart` pusty koszyk.
+
+## Etap 3.3
+
+| Wymaganie | Gdzie pokazać | Konkretna funkcja / element |
+| --- | --- | --- |
+| Statusy `PENDING`, `COMPLETED`, `CANCELLED` | [order-status.ts](../backend/src/features/orders/order-status.ts), [1790000007000-create-carts-and-orders.ts](../backend/src/infrastructure/database/migrations/1790000007000-create-carts-and-orders.ts) | Enum `OrderStatus`; kolumna `orders.status` z `CHECK (status IN ('PENDING', 'COMPLETED', 'CANCELLED'))`, domyślnie `PENDING` (checkout z etapu 3.2). |
+| State Machine i walidacja przejść | [order-state-machine.ts](../backend/src/features/orders/order-state-machine.ts) | `ALLOWED_ORDER_TRANSITIONS`: `PENDING → COMPLETED`, `PENDING → CANCELLED`; `COMPLETED` i `CANCELLED` to stany końcowe (puste zbiory). `assertTransition()` rzuca `OrderTransitionError` dla nieznanego statusu lub niedozwolonego przejścia → 422. |
+| Rozwinięty Command Pattern | [complete-order.command.ts](../backend/src/features/orders/complete-order.command.ts), [complete-order.handler.ts](../backend/src/features/orders/complete-order.handler.ts), [orders.controller.ts](../backend/src/features/orders/orders.controller.ts) | `CompleteOrderCommand` (`commandName`, `userId`, `orderId`, `idempotencyKey`, `completedBy`, `source`, `notifyEmail`, `notifyPush`, `note`) zamiast długiej listy argumentów. Kontroler `complete()` tylko buduje command i wywołuje `CompleteOrderHandler.execute(command)`. Bez Command Busa: przy dwóch commandach (`CheckoutCommand`, `CompleteOrderCommand`) bezpośrednie wywołanie handlera jest czytelniejsze. |
+| Lekki CQRS: odczyty w query service | [orders-query.service.ts](../backend/src/features/orders/orders-query.service.ts), [orders.controller.ts](../backend/src/features/orders/orders.controller.ts) | `OrdersService` z etapu 3.2 został przemianowany na `OrdersQueryService` (`findAll()`, `findById()`), który tylko odczytuje dane. `GET → OrdersQueryService → odczyt`, `POST → command → handler → zmiana stanu` (`CheckoutHandler`, `CompleteOrderHandler`). |
+| `POST /api/v1/orders/{id}/complete` z `Idempotency-Key` | [orders.controller.ts](../backend/src/features/orders/orders.controller.ts), [idempotency-key.ts](../backend/src/features/orders/idempotency-key.ts), [orders.openapi.ts](../backend/src/features/orders/orders.openapi.ts) | Nagłówek wymagany: brak lub niepoprawny (spacje, ponad 255 znaków) → 400 (`parseRequiredIdempotencyKey()`). Sukces: 200 ze szczegółami zamówienia w statusie `COMPLETED`. Zamówienie innego użytkownika lub nieistniejące: 404. |
+| Tabela `processed_commands` | [1790000008000-create-processed-commands.ts](../backend/src/infrastructure/database/migrations/1790000008000-create-processed-commands.ts), [processed-command.entity.ts](../backend/src/features/orders/processed-command.entity.ts), [processed-commands.repository.ts](../backend/src/features/orders/processed-commands.repository.ts) | Kolumny `command_name`, `idempotency_key`, `user_id`, `order_id`, `created_at` i `UNIQUE (command_name, idempotency_key)`. `ProcessedCommandsRepository.find()` i `add()`. |
+| Przebieg zakończenia zamówienia | [complete-order.handler.ts](../backend/src/features/orders/complete-order.handler.ts), [orders.repository.ts](../backend/src/features/orders/orders.repository.ts) | `execute()` w jednej transakcji: 1) `processedCommands.find()` – już wykonany? → zwrot zamówienia; 2) `findByIdForUserLocked()` blokuje wiersz zamówienia; 3) ponowne sprawdzenie klucza (równoległe żądanie mogło skończyć w międzyczasie); 4) `assertTransition(status, COMPLETED)` i `setStatus()`; 5) `processedCommands.add()`; 6) `createOrderCompleted()` – powiadomienia. Błąd w dowolnym kroku wycofuje wszystkie. |
+| Idempotencja: ten sam klucz nie wykonuje operacji drugi raz | [complete-order.handler.ts](../backend/src/features/orders/complete-order.handler.ts), [orders.controller.ts](../backend/src/features/orders/orders.controller.ts) | `replay()`: ten sam klucz dla tego samego zamówienia → 200 z aktualnym zamówieniem i nagłówkiem `Idempotent-Replayed: true`; status, `processed_commands` i powiadomienia się nie zmieniają. Ten sam klucz dla innego zamówienia lub innego użytkownika → 409. Wyścig dwóch żądań rozstrzyga ograniczenie `UNIQUE` (błąd 23505 → `replay()`). |
+| Blokada ponownego zakończenia innym kluczem | [order-state-machine.ts](../backend/src/features/orders/order-state-machine.ts), [complete-order.handler.ts](../backend/src/features/orders/complete-order.handler.ts) | Nowy klucz dla zamówienia `COMPLETED`: `assertTransition(COMPLETED, COMPLETED)` → 422 „Order status cannot change from COMPLETED to COMPLETED”; nie powstają nowe powiadomienia. |
+| Powiadomienia EMAIL i PUSH po zakończeniu | [order-notifications.service.ts](../backend/src/features/orders/order-notifications.service.ts), [notifications.service.ts](../backend/src/features/notifications/notifications.service.ts), [notifications.module.ts](../backend/src/features/notifications/notifications.module.ts) | `OrderNotificationsService.createOrderCompleted()` buduje treść (numer zamówienia, liczba sztuk, suma, status) i wywołuje `NotificationsService.create(..., manager)` dla EMAIL (adres użytkownika, `completedBy`) i PUSH (topic ntfy `ORDER_PUSH_TOPIC`, domyślnie `ztp-orders`). Termin: teraz + 1 s w UTC (`timezone: 'UTC'`). Powiadomienia zapisują się w transakcji zakończenia zamówienia; `NotificationsModule` eksportuje w tym celu `NotificationsService`. |
+| Bez duplikatów powiadomień | [order-notifications.service.ts](../backend/src/features/orders/order-notifications.service.ts) | Poza idempotencją commandu każde powiadomienie ma stały klucz `order-<id>-completed-email` / `-push` (unikalna kolumna `notifications.idempotency_key` z lab 2), więc baza nie przyjmie drugiego powiadomienia dla tego samego zakończenia. |
+| Przetwarzanie przez worker | [notification-worker.ts](../backend/src/features/notifications/notification-worker.ts) | Worker z lab 2 co `NOTIFICATION_WORKER_INTERVAL_MS` wykonuje `processReady()`: powiadomienia są `PENDING`, po sekundzie stają się zaległe i worker wysyła je do MailHog i ntfy (`SENT`). |
+| Testy integracyjne (`test_basket.py`) | [basket.e2e.test.mjs](../backend/test/basket.e2e.test.mjs) | 8 testów na osobnej bazie `ztp_test_<UUID>`: rejestracja i logowanie (cookie, `/auth/me`, 401 bez sesji), koszyk (łączenie ilości, stan magazynu 422, ilość ułamkowa 400), checkout (numer `ZAM-…`, `PENDING`, snapshot, suma, stan magazynu, pusty koszyk, historia), zakończenie → `COMPLETED`, ten sam `Idempotency-Key` (200, `Idempotent-Replayed`, brak nowych powiadomień), inny klucz dla zakończonego (422), brak klucza (400), klucz innego zamówienia (409), cudze zamówienie (404), powiadomienia EMAIL i PUSH wysłane przez worker (status `SENT`, wiadomość w MailHog i na topicu ntfy). |
+
+Warto powiedzieć: „Idempotencja działa na dwóch poziomach: tabela `processed_commands` z unikalną parą nazwa commandu i klucz blokuje ponowne wykonanie tej samej operacji, a State Machine blokuje zakończenie zamówienia, które już nie jest `PENDING`, nawet z nowym kluczem”.
+
+Przykładowy przebieg w Swagger UI (http://127.0.0.1:8000/cart-docs, po zalogowaniu i checkoucie z etapu 3.2): `POST /api/v1/orders/1/complete` z nagłówkiem `Idempotency-Key: complete-test-001` → 200, `"status": "COMPLETED"`. To samo żądanie ponownie → 200 z `Idempotent-Replayed: true`. Z kluczem `complete-test-002` → 422. Wiadomości: MailHog http://localhost:8025, ntfy http://localhost:8088/ztp-orders.
+
+## Uruchomienie aplikacji do prezentacji
+
+PowerShell, początkowo katalog główny `ZTP`:
+
+```powershell
+cd backend
+npm ci
+npm run db:up
+npm run start:dev
+```
+
+`npm run db:up` uruchamia PostgreSQL, MailHog, ntfy i Prometheusa. Migracje (w tym `users`, `user_sessions`, koszyk, zamówienia i `processed_commands`) wykonują się przy starcie aplikacji, a worker powiadomień zaczyna działać razem z nią.
+
+| Adres | Zawartość |
+| --- | --- |
+| http://127.0.0.1:8000/docs | Pełna dokumentacja API |
+| http://127.0.0.1:8000/identity-docs | Rejestracja, logowanie, `/auth/me`, wylogowanie |
+| http://127.0.0.1:8000/cart-docs | Koszyk, checkout, historia i zakończenie zamówień |
+| http://127.0.0.1:8000/products-docs | Produkty i stan magazynowy |
+| http://127.0.0.1:8000/notifications-docs | Powiadomienia |
+| http://localhost:8025 | MailHog: e-maile o zakończonych zamówieniach |
+| http://localhost:8088/ztp-orders | ntfy: powiadomienia PUSH o zakończonych zamówieniach |
+
+Swagger UI wysyła cookie `auth_token` automatycznie, więc po zalogowaniu na `/identity-docs` można od razu korzystać z `/cart-docs` w tej samej przeglądarce.
+
+Podgląd tabel, z katalogu głównego `ZTP`:
+
+```powershell
+docker compose exec postgres psql -U appuser -d appdb -c "SELECT id, user_id, session_token, last_used_at FROM user_sessions;"
+docker compose exec postgres psql -U appuser -d appdb -c "SELECT id, order_number, status, items_count, total_amount FROM orders ORDER BY id;"
+docker compose exec postgres psql -U appuser -d appdb -c "SELECT * FROM processed_commands ORDER BY id;"
+```
+
+## Testy naszej aplikacji — skrypty package.json
+
+Wszystkie poniższe komendy wykonuj w `ZTP/backend`, po `npm ci` i `npm run db:up`.
+
+| Komenda | Zakres |
+| --- | --- |
+| `npm test` lub `npm run test:all` | Wszystkie testy NestJS: produkty, historia, lifecycle, powiadomienia i koszyk/zamówienia. |
+| `npm run test:basket` | Testy integracyjne etapu 3.3 (odpowiednik `test_basket.py`): rejestracja i logowanie, koszyk, checkout, zakończenie zamówienia, `Idempotency-Key`, State Machine, powiadomienia EMAIL i PUSH wysłane przez worker. |
+| `npm run test:notifications` | Testy powiadomień z lab 2. |
+| `npm run test:products` | CRUD produktów, walidacje, Swagger i CORS. |
+| `npm run test:history` | Historia zmian produktów i rollback. |
+| `npm run test:lifecycle` | Zamykanie HTTP i puli bazy oraz sygnały systemowe. |
+| `npm run test:docker` | Cały zestaw w kontenerze z Linuksem, w sieci `ztp_default`. |
+
+Każdy plik testów tworzy własną bazę `ztp_test_<UUID>` i ją usuwa, więc `appdb` pozostaje bez zmian. W testach koszyka worker działa z interwałem 200 ms, a powiadomienia PUSH trafiają na osobny topic `ztp-basket-<losowy>`.

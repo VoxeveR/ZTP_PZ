@@ -22,10 +22,13 @@ export class OpenApiService {
     this.publish(app, 'identity-docs', 'Identity API', 'Registration, cookie sessions (auth_token), current user', [
       IdentityModule,
     ]);
-    this.publish(app, 'cart-docs', 'Cart API', 'Cart, checkout and order history (log in at /identity-docs first)', [
-      CartModule,
-      OrdersModule,
-    ]);
+    this.publish(
+      app,
+      'cart-docs',
+      'Cart API',
+      'Cart, checkout, order history and completing orders (log in at /identity-docs first)',
+      [CartModule, OrdersModule],
+    );
   }
 
   private publish(

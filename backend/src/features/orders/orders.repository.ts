@@ -25,6 +25,15 @@ export class OrdersRepository {
     });
   }
 
+  /** Locks the user's order row (without items) until the transaction ends. */
+  findByIdForUserLocked(manager: EntityManager, id: number, userId: number): Promise<Order | null> {
+    return manager.getRepository(Order).findOne({ where: { id, userId }, lock: { mode: 'pessimistic_write' } });
+  }
+
+  transaction<T>(operation: (manager: EntityManager) => Promise<T>): Promise<T> {
+    return this.orders.manager.transaction(operation);
+  }
+
   /** Inserts the order and its items inside the caller's transaction. */
   async create(manager: EntityManager, values: OrderValues, items: OrderItemValues[]): Promise<Order> {
     const orders = manager.getRepository(Order);

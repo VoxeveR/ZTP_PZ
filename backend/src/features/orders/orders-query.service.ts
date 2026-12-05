@@ -3,9 +3,12 @@ import { OrdersRepository } from './orders.repository';
 import { OrderListItemDto, OrderResponseDto, toOrderListItem, toOrderResponse } from './order-response.dto';
 import { OrderNotFoundError } from './orders.errors';
 
-/** Order history of the logged-in user. */
+/**
+ * CQRS, query side: read-only access to the order history of the logged-in user. Operations that change
+ * an order are commands with handlers (CompleteOrderHandler); nothing here modifies data.
+ */
 @Injectable()
-export class OrdersService {
+export class OrdersQueryService {
   constructor(private readonly orders: OrdersRepository) {}
 
   async findAll(userId: number): Promise<OrderListItemDto[]> {

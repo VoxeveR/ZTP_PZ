@@ -17,6 +17,7 @@ export function validateEnvironment(config: Record<string, unknown>) {
     NTFY_URL: readText(config.NTFY_URL, 'http://localhost:8088', 'NTFY_URL'),
     NOTIFICATION_WORKER_ENABLED: readBoolean(config.NOTIFICATION_WORKER_ENABLED, true, 'NOTIFICATION_WORKER_ENABLED'),
     NOTIFICATION_WORKER_INTERVAL_MS: readInterval(config.NOTIFICATION_WORKER_INTERVAL_MS, 5000),
+    ORDER_PUSH_TOPIC: readText(config.ORDER_PUSH_TOPIC, 'ztp-orders', 'ORDER_PUSH_TOPIC'),
     SESSION_TTL_SECONDS: readSessionTtl(config.SESSION_TTL_SECONDS, 1800),
   };
 }
