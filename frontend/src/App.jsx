@@ -8,6 +8,8 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import ProductsPage from './pages/ProductsPage';
 import CartPage from './pages/CartPage';
+import OrdersPage from './pages/OrdersPage';
+import OrderDetailsPage from './pages/OrderDetailsPage';
 
 /** A 401 from a protected endpoint means the session expired: go back to the login form. */
 function SessionExpiryRedirect() {
@@ -38,6 +40,8 @@ function App() {
         <Route path="/dashboard" element={protectedView(<DashboardPage />)} />
         <Route path="/products" element={protectedView(<ProductsPage />)} />
         <Route path="/cart" element={protectedView(<CartPage />)} />
+        <Route path="/orders" element={protectedView(<OrdersPage />)} />
+        <Route path="/orders/:orderId" element={protectedView(<OrderDetailsPage />)} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>

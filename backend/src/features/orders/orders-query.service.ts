@@ -2,6 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { OrdersRepository } from './orders.repository';
 import { OrderListItemDto, OrderResponseDto, toOrderListItem, toOrderResponse } from './order-response.dto';
 import { OrderNotFoundError } from './orders.errors';
+import { OrderDashboardSummaryDto } from './order-dashboard.dto';
+import { OrderStatus } from './order-status';
 
 /**
  * CQRS, query side: read-only access to the order history of the logged-in user. Operations that change
@@ -20,5 +22,25 @@ export class OrdersQueryService {
     const order = await this.orders.findByIdForUser(orderId, userId);
     if (!order) throw new OrderNotFoundError(`Order with ID ${orderId} was not found`);
     return toOrderResponse(order);
+  }
+
+  /**
+   * BFF endpoint for the dashboard: the counts come from one GROUP BY query and the newest order from a
+   * LIMIT 1 query, so the frontend needs one request instead of downloading and counting the whole history.
+   */
+  async getDashboardSummary(userId: number): Promise<OrderDashboardSummaryDto> {
+    const [counts, [lastOrder]] = await Promise.all([
+      this.orders.countByStatus(userId),
+      this.orders.findRecentByUser(userId, 1),
+    ]);
+    const pendingOrders = counts[OrderStatus.PENDING] ?? 0;
+    const completedOrders = counts[OrderStatus.COMPLETED] ?? 0;
+    const cancelledOrders = counts[OrderStatus.CANCELLED] ?? 0;
+    return {
+      totalOrders: pendingOrders + completedOrders + cancelledOrders,
+      pendingOrders,
+      completedOrders,
+      lastOrder: lastOrder ? toOrderListItem(lastOrder) : null,
+    };
   }
 }

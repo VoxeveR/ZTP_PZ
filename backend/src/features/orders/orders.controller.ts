@@ -20,7 +20,8 @@ import { OrderListItemDto, OrderResponseDto } from './order-response.dto';
 import { OrderIdPipe } from './order-id.pipe';
 import { parseRequiredIdempotencyKey } from './idempotency-key';
 import { OrderExceptionFilter } from './order-exception.filter';
-import { ApiCompleteOrder, ApiGetOrder, ApiListOrders, ApiOrders } from './orders.openapi';
+import { ApiCompleteOrder, ApiGetOrder, ApiListOrders, ApiOrderDashboardSummary, ApiOrders } from './orders.openapi';
+import { OrderDashboardSummaryDto } from './order-dashboard.dto';
 
 // The response method used to mark an idempotent replay (Express response).
 interface ReplayableResponse {
@@ -42,6 +43,13 @@ export class OrdersController {
   @ApiListOrders()
   findAll(@CurrentUser() user: User): Promise<OrderListItemDto[]> {
     return this.queries.findAll(user.id);
+  }
+
+  // Declared before ':id', so "dashboard" is not parsed as an order ID.
+  @Get('dashboard/summary')
+  @ApiOrderDashboardSummary()
+  getDashboardSummary(@CurrentUser() user: User): Promise<OrderDashboardSummaryDto> {
+    return this.queries.getDashboardSummary(user.id);
   }
 
   @Get(':id')

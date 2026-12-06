@@ -25,6 +25,7 @@ function Navbar() {
         <NavLink to="/dashboard">Dashboard</NavLink>
         <NavLink to="/products">Produkty</NavLink>
         <NavLink to="/cart">Koszyk</NavLink>
+        <NavLink to="/orders">Zamówienia</NavLink>
       </div>
       <div className="navbar-user">
         <span title={user.email}>

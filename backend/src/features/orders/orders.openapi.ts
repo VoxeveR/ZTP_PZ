@@ -12,6 +12,7 @@ import {
 } from '@nestjs/swagger';
 import { ApiSession } from '../identity/identity.openapi';
 import { OrderListItemDto, OrderResponseDto } from './order-response.dto';
+import { OrderDashboardSummaryDto } from './order-dashboard.dto';
 
 export function ApiOrderId() {
   return applyDecorators(
@@ -29,6 +30,18 @@ export function ApiListOrders() {
   return applyDecorators(
     ApiOperation({ summary: "List the logged-in user's orders", description: 'Newest first, without items.' }),
     ApiOkResponse({ type: OrderListItemDto, isArray: true }),
+  );
+}
+
+export function ApiOrderDashboardSummary() {
+  return applyDecorators(
+    ApiOperation({
+      summary: 'Dashboard summary of the logged-in user (BFF)',
+      description:
+        'Read model prepared for the frontend dashboard: number of all, PENDING and COMPLETED orders and the ' +
+        'newest order (null if there is none). Counted in the database with one GROUP BY query.',
+    }),
+    ApiOkResponse({ type: OrderDashboardSummaryDto }),
   );
 }
 

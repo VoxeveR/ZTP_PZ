@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import { apiDelete, apiGet, apiPatch } from '../api/client';
+import { apiDelete, apiGet, apiPatch, apiPost } from '../api/client';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import LoadingState from '../components/LoadingState';
@@ -13,6 +13,8 @@ const loadCart = () => apiGet('/cart');
 function CartPage() {
   const { data: cart, loading, error, reload, retry } = useApiData(loadCart);
   const [busyItemId, setBusyItemId] = useState(null);
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const navigate = useNavigate();
 
   // Every change goes to the backend first; the view is then reloaded from GET /cart.
   async function runItemOperation(itemId, operation, successMessage) {
@@ -38,6 +40,20 @@ function CartPage() {
       () => apiDelete(`/cart/items/${item.id}`),
       `Usunięto z koszyka: ${item.productName}`,
     );
+  }
+
+  // Checkout: the backend creates a PENDING order, decreases the stock and empties the cart in one transaction.
+  async function handleCheckout() {
+    setCheckoutLoading(true);
+    try {
+      const order = await apiPost('/cart/checkout');
+      toast.success(`Złożono zamówienie ${order.orderNumber}.`);
+      navigate('/orders');
+    } catch (err) {
+      toast.error(err.message);
+      await reload();
+      setCheckoutLoading(false);
+    }
   }
 
   if (loading) return <LoadingState message="Ładowanie koszyka..." />;
@@ -131,6 +147,12 @@ function CartPage() {
             <p className="total">
               Suma: <strong>{formatMoney(cart.totalAmount)}</strong>
             </p>
+          </div>
+
+          <div className="actions-bar actions-end">
+            <button type="button" disabled={checkoutLoading || busyItemId !== null} onClick={handleCheckout}>
+              {checkoutLoading ? 'Składanie zamówienia...' : 'Złóż zamówienie'}
+            </button>
           </div>
         </>
       )}
