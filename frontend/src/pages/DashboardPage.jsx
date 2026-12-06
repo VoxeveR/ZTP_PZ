@@ -39,15 +39,26 @@ function DashboardPage() {
               <span>Zakończone</span>
               <strong>{summary.completedOrders}</strong>
             </div>
+            <div className="summary-card status-card-cancelled">
+              <span>Anulowane</span>
+              <strong>{summary.cancelledOrders}</strong>
+            </div>
           </div>
 
-          <h2>Ostatnie zamówienie</h2>
-          {summary.lastOrder ? (
-            <OrderListItem order={summary.lastOrder} />
+          <h2>Ostatnie zamówienia</h2>
+          {summary.recentOrders.length > 0 ? (
+            <div className="order-list">
+              {summary.recentOrders.map((order) => (
+                <OrderListItem key={order.id} order={order} />
+              ))}
+              {summary.totalOrders > summary.recentOrders.length && (
+                <Link to="/orders">Zobacz wszystkie zamówienia ({summary.totalOrders})</Link>
+              )}
+            </div>
           ) : (
             <EmptyState
-              title="Nie złożono jeszcze żadnego zamówienia."
-              description="Dodaj produkty do koszyka i złóż pierwsze zamówienie."
+              title="Brak ostatnich zamówień."
+              description="Historia ostatnich zamówień pojawi się po złożeniu pierwszego zamówienia."
             >
               <Link className="button-link" to="/products">
                 Przeglądaj produkty

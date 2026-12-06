@@ -476,3 +476,9 @@ button.link-button:hover:not(:disabled) {
 .status-card-cancelled {
   border-top-color: var(--danger);
 }
+
+.field-error {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--danger);
+}

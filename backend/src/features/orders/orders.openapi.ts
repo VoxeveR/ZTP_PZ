@@ -38,8 +38,9 @@ export function ApiOrderDashboardSummary() {
     ApiOperation({
       summary: 'Dashboard summary of the logged-in user (BFF)',
       description:
-        'Read model prepared for the frontend dashboard: number of all, PENDING and COMPLETED orders and the ' +
-        'newest order (null if there is none). Counted in the database with one GROUP BY query.',
+        'Read model prepared for the frontend dashboard: number of all, PENDING, COMPLETED and CANCELLED orders, ' +
+        'the newest order (null if there is none) and up to 5 newest orders. Counted in the database with one ' +
+        'GROUP BY query.',
     }),
     ApiOkResponse({ type: OrderDashboardSummaryDto }),
   );
@@ -76,6 +77,21 @@ export function ApiCompleteOrder() {
     }),
     ApiOkResponse({ type: OrderResponseDto, description: 'Order completed, or a replay with the same key' }),
     ApiConflictResponse({ description: 'The Idempotency-Key was already used for a different order' }),
+    ApiUnprocessableEntityResponse({ description: 'Transition not allowed: the order is not PENDING' }),
+  );
+}
+
+export function ApiCancelOrder() {
+  return applyDecorators(
+    ApiOperation({
+      summary: 'Cancel an order (command)',
+      description:
+        'CancelOrderCommand → CancelOrderHandler. Changes the status PENDING → CANCELLED and returns the ordered ' +
+        'pieces to stock (each change gets a product history entry), all in one transaction. An order that is ' +
+        'COMPLETED or already CANCELLED is rejected by the state machine (422), so stock is never returned twice.',
+    }),
+    ApiOrderId(),
+    ApiOkResponse({ type: OrderResponseDto, description: 'Order cancelled' }),
     ApiUnprocessableEntityResponse({ description: 'Transition not allowed: the order is not PENDING' }),
   );
 }

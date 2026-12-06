@@ -17,6 +17,8 @@ function OrderDetailsPage() {
   const { data: order, loading, error, errorStatus, reload, retry } = useApiData(loadOrder);
 
   const [completeLoading, setCompleteLoading] = useState(false);
+  const [cancelLoading, setCancelLoading] = useState(false);
+  const actionRunning = completeLoading || cancelLoading;
   // One key per completion attempt: if the response is lost (no connection), the retry sends the same key
   // and the backend replays the result instead of completing twice.
   const completeKey = useRef(null);
@@ -34,6 +36,22 @@ function OrderDetailsPage() {
     } finally {
       await reload();
       setCompleteLoading(false);
+    }
+  }
+
+  // Cancel: the backend changes PENDING → CANCELLED and returns the pieces to stock.
+  async function handleCancelOrder() {
+    if (!window.confirm(`Czy na pewno chcesz anulować zamówienie ${order.orderNumber}?`)) return;
+
+    setCancelLoading(true);
+    try {
+      await apiPost(`/orders/${order.id}/cancel`);
+      toast.success('Zamówienie zostało anulowane. Produkty wróciły do magazynu.');
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      await reload();
+      setCancelLoading(false);
     }
   }
 
@@ -99,14 +117,17 @@ function OrderDetailsPage() {
 
       {order.status === 'PENDING' ? (
         <div className="actions-bar">
-          <button type="button" disabled={completeLoading} onClick={handleCompleteOrder}>
+          <button type="button" disabled={actionRunning} onClick={handleCompleteOrder}>
             {completeLoading ? 'Kończenie zamówienia...' : 'Zakończ zamówienie'}
+          </button>
+          <button type="button" className="danger" disabled={actionRunning} onClick={handleCancelOrder}>
+            {cancelLoading ? 'Anulowanie...' : 'Anuluj zamówienie'}
           </button>
         </div>
       ) : (
         <div className="info-box">
           <p>
-            To zamówienie ma status <strong>{order.status}</strong> i nie można już zmienić jego statusu.
+            To zamówienie ma status <strong>{order.status}</strong>, więc nie można go już zakończyć ani anulować.
           </p>
         </div>
       )}

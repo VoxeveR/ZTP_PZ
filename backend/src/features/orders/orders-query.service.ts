@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { OrdersRepository } from './orders.repository';
 import { OrderListItemDto, OrderResponseDto, toOrderListItem, toOrderResponse } from './order-response.dto';
 import { OrderNotFoundError } from './orders.errors';
-import { OrderDashboardSummaryDto } from './order-dashboard.dto';
+import { OrderDashboardSummaryDto, RECENT_ORDERS_LIMIT } from './order-dashboard.dto';
 import { OrderStatus } from './order-status';
 
 /**
@@ -25,14 +25,15 @@ export class OrdersQueryService {
   }
 
   /**
-   * BFF endpoint for the dashboard: the counts come from one GROUP BY query and the newest order from a
-   * LIMIT 1 query, so the frontend needs one request instead of downloading and counting the whole history.
+   * BFF endpoint for the dashboard: the counts come from one GROUP BY query and the newest orders from a
+   * LIMIT 5 query, so the frontend needs one request instead of downloading and counting the whole history.
    */
   async getDashboardSummary(userId: number): Promise<OrderDashboardSummaryDto> {
-    const [counts, [lastOrder]] = await Promise.all([
+    const [counts, recent] = await Promise.all([
       this.orders.countByStatus(userId),
-      this.orders.findRecentByUser(userId, 1),
+      this.orders.findRecentByUser(userId, RECENT_ORDERS_LIMIT),
     ]);
+    const recentOrders = recent.map(toOrderListItem);
     const pendingOrders = counts[OrderStatus.PENDING] ?? 0;
     const completedOrders = counts[OrderStatus.COMPLETED] ?? 0;
     const cancelledOrders = counts[OrderStatus.CANCELLED] ?? 0;
@@ -40,7 +41,9 @@ export class OrdersQueryService {
       totalOrders: pendingOrders + completedOrders + cancelledOrders,
       pendingOrders,
       completedOrders,
-      lastOrder: lastOrder ? toOrderListItem(lastOrder) : null,
+      cancelledOrders,
+      lastOrder: recentOrders[0] ?? null,
+      recentOrders,
     };
   }
 }

@@ -44,3 +44,72 @@ Warto powiedzieć: „Kontrola stanu magazynu jest w dwóch miejscach: frontend 
 Warto powiedzieć: „Adres `/orders/5` nie jest autoryzacją: każdy może go wpisać. Ochrona jest w backendzie, który szuka zamówienia po `id` i `user_id` z sesji, więc cudze zamówienie wygląda jak nieistniejące (404)”.
 
 Warto powiedzieć: „Endpoint dashboardu to uproszczony BFF: zamiast pobierać całą historię i liczyć statusy w przeglądarce, frontend wysyła jedno żądanie, a liczenie robi baza (`GROUP BY status`)”.
+
+## Etap 4.3
+
+| Wymaganie | Gdzie pokazać | Konkretna funkcja / element |
+| --- | --- | --- |
+| Walidacja formularza rejestracji przed wysłaniem | [RegisterPage.jsx](../frontend/src/pages/RegisterPage.jsx), [validation.js](../frontend/src/validation.js), [FormField.jsx](../frontend/src/components/FormField.jsx) | `handleSubmit()` → `event.preventDefault()` → `validateRegisterForm(form)`; jeśli zwróci jakikolwiek błąd, komunikaty trafiają do `fieldErrors` i funkcja kończy się przed `apiPost()` (brak requestu HTTP). Sprawdzane: wymagane pola, imię i nazwisko 2-50 liter, format e-maila, hasło min. 8 znaków z wielką literą, cyfrą i znakiem specjalnym, zgodność `password` i `confirmPassword` („Hasła nie są identyczne.”). Reguły odpowiadają backendowi (`identity.validators.ts`), więc poprawny formularz nie dostaje 422. |
+| Walidacja formularza logowania przed wysłaniem | [LoginPage.jsx](../frontend/src/pages/LoginPage.jsx), [validation.js](../frontend/src/validation.js) | `validateLoginForm()`: e-mail wymagany i w poprawnym formacie, hasło wymagane. Błędne dane: komunikat pod polem, bez requestu. Błąd z backendu (401 „Invalid e-mail or password”) nadal wyświetlany pod formularzem. |
+| Komunikaty przy polach | [FormField.jsx](../frontend/src/components/FormField.jsx), [index.css](../frontend/src/index.css) | `FormField`: etykieta, pole, komunikat `.field-error` pod polem, `aria-invalid` (czerwona ramka) i `aria-describedby`. Po pierwszej próbie wysłania komunikaty aktualizują się na bieżąco przy pisaniu (`submitted`). |
+| Komenda anulowania zamówienia | [cancel-order.command.ts](../backend/src/features/orders/cancel-order.command.ts), [cancel-order.handler.ts](../backend/src/features/orders/cancel-order.handler.ts), [orders.module.ts](../backend/src/features/orders/orders.module.ts) | `CancelOrderCommand(userId, orderId, reason)` → `CancelOrderHandler.execute()` w jednej transakcji: `findByIdForUserLocked()` (blokada wiersza, cudze zamówienie = 404), `assertTransition(status, CANCELLED)` (422 dla `COMPLETED` i `CANCELLED`), `restoreStock()`, `setStatus(CANCELLED)`. `OrdersModule` importuje `ProductsPersistenceModule` i `ProductHistoryModule`. |
+| Zwrot produktów do magazynu przy anulowaniu | [cancel-order.handler.ts](../backend/src/features/orders/cancel-order.handler.ts), [product-history.service.ts](../backend/src/features/product-history/product-history.service.ts) | `restoreStock()`: sumuje ilości pozycji per produkt, blokuje produkty w kolejności ID (jak checkout, bez zakleszczeń), `ProductsRepository.replace()` z `quantity + zwrot` i wpis historii `UPDATE` (stan przed i po) przez `ProductHistoryService.append()` w tej samej transakcji. Produkt usunięty po zakupie jest pomijany. Ponowne anulowanie odrzuca maszyna stanów, więc stan nie wraca dwa razy. |
+| Endpoint `POST /api/v1/orders/{orderId}/cancel` | [orders.controller.ts](../backend/src/features/orders/orders.controller.ts), [orders.openapi.ts](../backend/src/features/orders/orders.openapi.ts) | `OrdersController.cancel()` buduje `CancelOrderCommand` i przekazuje do handlera (kontroler bez logiki biznesowej). 200 z `OrderResponseDto`, 400 zły ID, 401 bez sesji, 404 brak/cudze zamówienie, 422 niedozwolone przejście (`OrderExceptionFilter`). Opis w Swaggerze: `ApiCancelOrder()`. |
+| Anulowanie w widoku szczegółów | [OrderDetailsPage.jsx](../frontend/src/pages/OrderDetailsPage.jsx) | Przycisk „Anuluj zamówienie” obok „Zakończ zamówienie”, tylko dla `PENDING`. `handleCancelOrder()` → `window.confirm()` (rezygnacja = brak requestu) → `apiPost('/orders/:id/cancel')` → toast „Zamówienie zostało anulowane. Produkty wróciły do magazynu.” albo toast błędu → `reload()`. W trakcie dowolnej z dwóch operacji oba przyciski są zablokowane (`actionRunning`). |
+| Blokada operacji dla zamówień innych niż `PENDING` | [OrderDetailsPage.jsx](../frontend/src/pages/OrderDetailsPage.jsx), [order-state-machine.ts](../backend/src/features/orders/order-state-machine.ts) | Dla `COMPLETED` i `CANCELLED` nie ma żadnego przycisku, tylko `info-box` „To zamówienie ma status ..., więc nie można go już zakończyć ani anulować.”. Backend wymusza to samo: `ALLOWED_ORDER_TRANSITIONS` pozwala tylko na `PENDING → COMPLETED` i `PENDING → CANCELLED`. |
+| Rozszerzony endpoint dashboardu | [orders-query.service.ts](../backend/src/features/orders/orders-query.service.ts), [order-dashboard.dto.ts](../backend/src/features/orders/order-dashboard.dto.ts) | `getDashboardSummary()` zwraca dodatkowo `cancelledOrders` (z tego samego `GROUP BY status`) i `recentOrders`: do `RECENT_ORDERS_LIMIT` = 5 najnowszych zamówień (`findRecentByUser(userId, 5)`); `lastOrder` to pierwszy element tej listy. |
+| Rozszerzony dashboard | [DashboardPage.jsx](../frontend/src/pages/DashboardPage.jsx), [OrderListItem.jsx](../frontend/src/components/OrderListItem.jsx) | Cztery karty: wszystkie, oczekujące, zakończone, anulowane (kolor ramki jak `StatusBadge`). Sekcja „Ostatnie zamówienia”: lista `OrderListItem` (numer, data, liczba produktów, suma, status, link do szczegółów) i link „Zobacz wszystkie zamówienia (N)”, gdy zamówień jest więcej niż 5. Brak zamówień: `EmptyState` „Brak ostatnich zamówień.”. |
+| Wspólne komponenty loading, error i empty state | [LoadingState.jsx](../frontend/src/components/LoadingState.jsx), [ErrorState.jsx](../frontend/src/components/ErrorState.jsx), [EmptyState.jsx](../frontend/src/components/EmptyState.jsx), [useApiData.js](../frontend/src/hooks/useApiData.js) | `LoadingState({ message })` (spinner, `role="status"`), `ErrorState({ message, onRetry })` (`role="alert"`, opcjonalny „Spróbuj ponownie”), `EmptyState({ title, description, children })`. Używane we wszystkich widokach z danymi: `ProtectedRoute`, produkty, koszyk, historia, szczegóły i dashboard. Stany pochodzą z jednego hooka `useApiData()` (`loading`, `error`, `errorStatus`, `data`, `reload`, `retry`), więc żaden widok nie powtarza własnej obsługi `try/catch/finally`. |
+
+Warto powiedzieć: „Walidacja we frontendzie nie zastępuje backendowej, tylko oszczędza requesty i daje natychmiastową informację. Reguły są takie same jak w `identity.validators.ts`, a backend i tak sprawdza wszystko, bo API można wywołać z pominięciem Reacta”.
+
+Warto powiedzieć: „Anulowanie to druga komenda obok zakończenia: kontroler tylko tworzy `CancelOrderCommand`, a handler w jednej transakcji sprawdza maszynę stanów, zwraca towar do magazynu z wpisem w historii produktu i zmienia status”.
+
+## Uruchomienie aplikacji do prezentacji
+
+Dwa terminale PowerShell, początkowo katalog główny `ZTP`.
+
+Backend:
+
+```powershell
+cd backend
+npm ci
+npm run db:up
+npm run start:dev
+```
+
+Frontend:
+
+```powershell
+cd frontend
+npm ci
+npm start
+```
+
+| Adres | Zawartość |
+| --- | --- |
+| http://localhost:3000 | Frontend React (logowanie, produkty, koszyk, zamówienia, dashboard) |
+| http://127.0.0.1:8000/docs | Pełna dokumentacja API, w tym `GET /orders/dashboard/summary` i `POST /orders/{id}/cancel` |
+| http://127.0.0.1:8000/cart-docs | Koszyk i zamówienia w osobnym Swaggerze |
+| http://localhost:8025 | MailHog: e-maile o zakończonych zamówieniach |
+
+Frontend trzeba otwierać pod `localhost`, nie `127.0.0.1`: cookie `auth_token` ma `SameSite=Lax`, a API jest pod `localhost:8000`. Adres API można zmienić w `frontend/.env` (`VITE_API_URL`, wzór w `.env.example`), a dopuszczone originy w `backend/.env` (`CORS_ORIGIN`).
+
+Stan magazynu po anulowaniu, z katalogu głównego `ZTP`:
+
+```powershell
+docker compose exec postgres psql -U appuser -d appdb -c "SELECT id, name, quantity FROM products ORDER BY id;"
+docker compose exec postgres psql -U appuser -d appdb -c "SELECT id, order_number, status, items_count, total_amount FROM orders ORDER BY id;"
+```
+
+## Testy naszej aplikacji - skrypty package.json
+
+Instrukcja laboratorium 4 nie wymaga nowych testów, więc zestaw testów backendu jest ten sam co w lab 3 (test CORS sprawdza teraz wszystkie originy z `CORS_ORIGIN` i nagłówek `Access-Control-Allow-Credentials`). Frontend weryfikują lint, build i manualne scenariusze w przeglądarce (`LAB_4_MANUAL_TESTS.md`).
+
+| Katalog | Komenda | Zakres |
+| --- | --- | --- |
+| `backend` | `npm test` | Wszystkie testy NestJS: produkty (z CORS), historia, lifecycle, powiadomienia, koszyk i zamówienia. Wymaga `npm run db:up`. |
+| `backend` | `npm run typecheck`, `npm run lint` | Kontrola typów i ESLint/Prettier. |
+| `backend` | `npm run test:docker` | Cały zestaw w kontenerze z Linuksem, w sieci `ztp_default`. |
+| `frontend` | `npm run lint` | ESLint z regułami hooków Reacta (`eslint-plugin-react-hooks`). |
+| `frontend` | `npm run build` | Build produkcyjny Vite: wykrywa błędy importów i składni JSX. |
