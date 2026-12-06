@@ -100,11 +100,18 @@ test('Swagger UI is served at /docs', async () => {
   assert.match(await response.text(), /swagger-ui/);
 });
 
-test('the configured future React origin can read API responses', async () => {
-  const origin = app.get(ConfigService).getOrThrow('CORS_ORIGIN');
-  const response = await fetch(`${baseUrl}/api/v1/products`, { headers: { Origin: origin } });
-  assert.equal(response.status, 200);
-  assert.equal(response.headers.get('access-control-allow-origin'), origin);
+test('every configured React origin can read API responses with the session cookie', async () => {
+  const origins = app
+    .get(ConfigService)
+    .getOrThrow('CORS_ORIGIN')
+    .split(',')
+    .map((origin) => origin.trim());
+  for (const origin of origins) {
+    const response = await fetch(`${baseUrl}/api/v1/products`, { headers: { Origin: origin } });
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('access-control-allow-origin'), origin);
+    assert.equal(response.headers.get('access-control-allow-credentials'), 'true');
+  }
 });
 
 let nextName = 1;

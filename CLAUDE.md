@@ -9,7 +9,8 @@ To solve a whole lab, use the `/lab <N>` skill.
 
 ## Layout
 - `backend/`: NestJS API (its own `package.json`, `Dockerfile`, `src/`, `test/`)
-- `docker-compose.yml`: shared services for the whole stack (PostgreSQL, MailHog, ntfy, Prometheus; a frontend later)
+- `frontend/`: React SPA (Vite, its own `package.json`); `src/api/client.js` is the only place that calls the API
+- `docker-compose.yml`: shared services for the whole stack (PostgreSQL, MailHog, ntfy, Prometheus)
 - `.config/prometheus.yml`: Prometheus scrape config (targets the API on host port 8000)
 - `docs/`: per-lab acceptance criteria (`LAB_<N>_ACCEPTANCE_CRITERIA.md`) and reports (`reports/`)
 - `LABS/`: teacher materials, local only
@@ -21,6 +22,11 @@ To solve a whole lab, use the `/lab <N>` skill.
 - Single file: `npm run test:products` / `test:history` / `test:lifecycle` / `test:notifications`
 - Container tests: `npm run test:docker` (needs `db:up`)
 - Always run `npm run typecheck` and `npm run lint` after changes (`npm run lint:fix` fixes formatting)
+
+## Commands (run in `frontend/`)
+- `npm start`: dev server on http://localhost:3000 (API from `VITE_API_URL`, default http://localhost:8000/api/v1)
+- After changes run `npm run lint` and `npm run build`
+- Open the app on `localhost`, not `127.0.0.1`: the `auth_token` cookie is `SameSite=Lax`
 
 ## Hooks
 - Git pre-commit (husky, `.husky/pre-commit`): `npm run lint` in `backend/`. Root `npm install` sets it up.
