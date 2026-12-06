@@ -16,11 +16,21 @@ import { User } from '../identity/user.entity';
 import { OrdersQueryService } from './orders-query.service';
 import { CompleteOrderHandler } from './complete-order.handler';
 import { CompleteOrderCommand } from './complete-order.command';
+import { CancelOrderHandler } from './cancel-order.handler';
+import { CancelOrderCommand } from './cancel-order.command';
 import { OrderListItemDto, OrderResponseDto } from './order-response.dto';
 import { OrderIdPipe } from './order-id.pipe';
 import { parseRequiredIdempotencyKey } from './idempotency-key';
 import { OrderExceptionFilter } from './order-exception.filter';
-import { ApiCompleteOrder, ApiGetOrder, ApiListOrders, ApiOrders } from './orders.openapi';
+import {
+  ApiCancelOrder,
+  ApiCompleteOrder,
+  ApiGetOrder,
+  ApiListOrders,
+  ApiOrderDashboardSummary,
+  ApiOrders,
+} from './orders.openapi';
+import { OrderDashboardSummaryDto } from './order-dashboard.dto';
 
 // The response method used to mark an idempotent replay (Express response).
 interface ReplayableResponse {
@@ -36,12 +46,20 @@ export class OrdersController {
   constructor(
     private readonly queries: OrdersQueryService,
     private readonly completeOrderHandler: CompleteOrderHandler,
+    private readonly cancelOrderHandler: CancelOrderHandler,
   ) {}
 
   @Get()
   @ApiListOrders()
   findAll(@CurrentUser() user: User): Promise<OrderListItemDto[]> {
     return this.queries.findAll(user.id);
+  }
+
+  // Declared before ':id', so "dashboard" is not parsed as an order ID.
+  @Get('dashboard/summary')
+  @ApiOrderDashboardSummary()
+  getDashboardSummary(@CurrentUser() user: User): Promise<OrderDashboardSummaryDto> {
+    return this.queries.getDashboardSummary(user.id);
   }
 
   @Get(':id')
@@ -72,5 +90,12 @@ export class OrdersController {
     const result = await this.completeOrderHandler.execute(command);
     if (result.replayed) response.setHeader('Idempotent-Replayed', 'true');
     return result.order;
+  }
+
+  @Post(':id/cancel')
+  @HttpCode(HttpStatus.OK)
+  @ApiCancelOrder()
+  cancel(@CurrentUser() user: User, @Param('id', OrderIdPipe) id: number): Promise<OrderResponseDto> {
+    return this.cancelOrderHandler.execute(new CancelOrderCommand(user.id, id));
   }
 }

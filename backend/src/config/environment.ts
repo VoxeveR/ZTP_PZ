@@ -10,7 +10,7 @@ export function validateEnvironment(config: Record<string, unknown>) {
     DB_NAME: readText(config.DB_NAME, 'appdb', 'DB_NAME'),
     DB_USER: readText(config.DB_USER, 'appuser', 'DB_USER'),
     DB_PASSWORD: readText(config.DB_PASSWORD, 'apppassword', 'DB_PASSWORD'),
-    CORS_ORIGIN: readText(config.CORS_ORIGIN, 'http://localhost:5173', 'CORS_ORIGIN'),
+    CORS_ORIGIN: readText(config.CORS_ORIGIN, 'http://localhost:3000,http://127.0.0.1:3000', 'CORS_ORIGIN'),
     SMTP_HOST: readText(config.SMTP_HOST, 'localhost', 'SMTP_HOST'),
     SMTP_PORT: readPort(config.SMTP_PORT, 1025, 'SMTP_PORT'),
     MAIL_FROM: readText(config.MAIL_FROM, 'noreply@ztp.local', 'MAIL_FROM'),

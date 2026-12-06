@@ -11,8 +11,16 @@ export async function createApplication() {
   // /metrics stays at the root, where Prometheus scrapes by default.
   app.setGlobalPrefix('api/v1', { exclude: ['metrics'] });
   app.useGlobalPipes(new BodyValidationPipe());
+  // The React SPA runs on another port: allow its origin(s) and let the browser send the auth_token cookie.
   app.enableCors({
-    origin: app.get(ConfigService).getOrThrow<string>('CORS_ORIGIN'),
+    origin: app
+      .get(ConfigService)
+      .getOrThrow<string>('CORS_ORIGIN')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+    credentials: true,
+    exposedHeaders: ['Idempotent-Replayed'],
   });
 
   app.get(OpenApiService).setup(app);
