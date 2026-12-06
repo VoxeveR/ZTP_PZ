@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { showError } from '../notify';
 import { apiGet, apiPost } from '../api/client';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
@@ -60,7 +61,7 @@ function ProductsPage() {
       await reload();
     } catch (err) {
       // E.g. 422 when the stock changed and the cart would exceed it.
-      toast.error(err.message);
+      showError(err);
       await reload();
     } finally {
       setAddingId(null);

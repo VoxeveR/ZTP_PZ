@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { showError } from '../notify';
 import { apiGet, apiPost } from '../api/client';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
@@ -32,7 +33,7 @@ function OrderDetailsPage() {
       toast.success('Zamówienie zostało zakończone.');
     } catch (err) {
       if (err.status !== 0) completeKey.current = null;
-      toast.error(err.message);
+      showError(err);
     } finally {
       await reload();
       setCompleteLoading(false);
@@ -48,7 +49,7 @@ function OrderDetailsPage() {
       await apiPost(`/orders/${order.id}/cancel`);
       toast.success('Zamówienie zostało anulowane. Produkty wróciły do magazynu.');
     } catch (err) {
-      toast.error(err.message);
+      showError(err);
     } finally {
       await reload();
       setCancelLoading(false);

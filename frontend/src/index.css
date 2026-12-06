@@ -482,3 +482,8 @@ button.link-button:hover:not(:disabled) {
   font-weight: 400;
   color: var(--danger);
 }
+
+/* Toasts start under the navbar, so they never cover the logout button. */
+.Toastify__toast-container--top-right {
+  top: 4.25rem;
+}

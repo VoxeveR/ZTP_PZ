@@ -37,7 +37,11 @@ export async function apiRequest(path, options = {}) {
   if (!response.ok) {
     const body = await response.json().catch(() => null);
     const error = new ApiError(response.status, readErrorMessage(body, response.status));
-    if (response.status === 401 && !path.startsWith('/auth/')) unauthorizedHandler?.(error);
+    if (response.status === 401 && !path.startsWith('/auth/') && unauthorizedHandler) {
+      // The handler already tells the user and redirects; views skip their own error toast (showError).
+      error.sessionExpired = true;
+      unauthorizedHandler(error);
+    }
     throw error;
   }
   if (response.status === 204) return null;

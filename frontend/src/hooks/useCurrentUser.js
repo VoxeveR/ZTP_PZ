@@ -1,30 +1,40 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiGet } from '../api/client';
 
-/** Asks the backend who is logged in (GET /auth/me); without a session it redirects to /login. */
+/**
+ * Asks the backend who is logged in (GET /auth/me). Only 401 means "no session" and redirects to /login;
+ * any other failure (no connection, 5xx) is returned as authError, so the view can offer a retry.
+ */
 export function useSessionCheck() {
   const navigate = useNavigate();
-  const [user, setUser] = useState(null);
-  const [authLoading, setAuthLoading] = useState(true);
-  const [authError, setAuthError] = useState('');
+  const [state, setState] = useState({ user: null, authLoading: true, authError: '' });
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    apiGet('/auth/me')
-      .then((data) => active && setUser(data))
-      .catch((err) => {
+    apiGet('/auth/me').then(
+      (user) => active && setState({ user, authLoading: false, authError: '' }),
+      (err) => {
         if (!active) return;
-        setAuthError(err.message);
-        navigate('/login', { replace: true });
-      })
-      .finally(() => active && setAuthLoading(false));
+        if (err.status === 401) {
+          navigate('/login', { replace: true });
+          return;
+        }
+        setState({ user: null, authLoading: false, authError: err.message });
+      },
+    );
     return () => {
       active = false;
     };
-  }, [navigate]);
+  }, [navigate, attempt]);
 
-  return { user, authLoading, authError };
+  const retry = useCallback(() => {
+    setState({ user: null, authLoading: true, authError: '' });
+    setAttempt((current) => current + 1);
+  }, []);
+
+  return { ...state, retry };
 }
 
 /** The logged-in user, provided by ProtectedRoute to every protected view. */

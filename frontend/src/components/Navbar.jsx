@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { showError } from '../notify';
 import { apiPost } from '../api/client';
 import { useCurrentUser } from '../hooks/useCurrentUser';
 
@@ -12,7 +13,7 @@ function Navbar() {
       await apiPost('/auth/logout');
       toast.info('Wylogowano.');
     } catch (err) {
-      toast.error(err.message);
+      showError(err);
     } finally {
       navigate('/login', { replace: true });
     }

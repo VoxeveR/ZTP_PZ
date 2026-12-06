@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import { showError } from '../notify';
 import { apiDelete, apiGet, apiPatch, apiPost } from '../api/client';
 import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
@@ -23,7 +24,7 @@ function CartPage() {
       await operation();
       if (successMessage) toast.success(successMessage);
     } catch (err) {
-      toast.error(err.message);
+      showError(err);
     } finally {
       await reload();
       setBusyItemId(null);
@@ -50,7 +51,7 @@ function CartPage() {
       toast.success(`Złożono zamówienie ${order.orderNumber}.`);
       navigate('/orders');
     } catch (err) {
-      toast.error(err.message);
+      showError(err);
       await reload();
       setCheckoutLoading(false);
     }
