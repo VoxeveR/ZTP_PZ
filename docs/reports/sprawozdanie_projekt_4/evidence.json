@@ -1,0 +1,1355 @@
+{
+  "database": "ztp_test_2842f98186b94986b5bda089f54afa83",
+  "capturedAt": "2026-12-06T19:39:36.001Z",
+  "products": [
+    {
+      "id": 5,
+      "name": "Mouse1",
+      "price": "49.99",
+      "quantity": 5,
+      "category": {
+        "id": 1,
+        "name": "Electronics",
+        "minPrice": "10.00",
+        "maxPrice": "100000.00"
+      }
+    },
+    {
+      "id": 6,
+      "name": "Book1",
+      "price": "39.90",
+      "quantity": 3,
+      "category": {
+        "id": 2,
+        "name": "Books",
+        "minPrice": "1.00",
+        "maxPrice": "1000.00"
+      }
+    },
+    {
+      "id": 7,
+      "name": "Tea1",
+      "price": "12.50",
+      "quantity": 2,
+      "category": {
+        "id": 3,
+        "name": "Food",
+        "minPrice": "0.01",
+        "maxPrice": "500.00"
+      }
+    }
+  ],
+  "steps": {
+    "guard": [
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 401,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 401,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "register": [
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/register",
+        "status": 201,
+        "requestBody": {
+          "firstName": "Jan",
+          "lastName": "Kowalski",
+          "email": "jan.kowalski@example.com",
+          "password": "StrongPass1!",
+          "confirmPassword": "StrongPass1!"
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "login": [
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login",
+        "status": 200,
+        "requestBody": {
+          "email": "jan.kowalski@example.com",
+          "password": "StrongPass1!"
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/dashboard/summary",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        },
+        "responseBody": {
+          "totalOrders": 0,
+          "pendingOrders": 0,
+          "completedOrders": 0,
+          "cancelledOrders": 0,
+          "lastOrder": null,
+          "recentOrders": []
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/dashboard/summary",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        },
+        "responseBody": {
+          "totalOrders": 0,
+          "pendingOrders": 0,
+          "completedOrders": 0,
+          "cancelledOrders": 0,
+          "lastOrder": null,
+          "recentOrders": []
+        }
+      }
+    ],
+    "products": [
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/items",
+        "status": 201,
+        "requestBody": {
+          "productId": 5,
+          "quantity": 2
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/items",
+        "status": 201,
+        "requestBody": {
+          "productId": 5,
+          "quantity": 3
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/items",
+        "status": 201,
+        "requestBody": {
+          "productId": 6,
+          "quantity": 1
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "cart": [
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/cart/items/2",
+        "status": 200,
+        "requestBody": {
+          "quantity": 2
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/cart/items/2",
+        "status": 200,
+        "requestBody": {
+          "quantity": 1
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "cart-stock-changed": [
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/cart/items/1",
+        "status": 422,
+        "requestBody": {
+          "quantity": 4
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/cart/items/1",
+        "status": 200,
+        "requestBody": {
+          "quantity": 3
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "cart-remove": [
+      {
+        "method": "DELETE",
+        "path": "/api/v1/cart/items/2",
+        "status": 204,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "checkout": [
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/items",
+        "status": 201,
+        "requestBody": {
+          "productId": 7,
+          "quantity": 2
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/checkout",
+        "status": 201,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "order-details": [
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/1",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/1",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "order-complete": [
+      {
+        "method": "POST",
+        "path": "/api/v1/orders/1/complete",
+        "status": 200,
+        "idempotencyKey": "a98350b9-926b-45cd-b04c-efb58609b1ea",
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/1",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "order-cancel": [
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/items",
+        "status": 201,
+        "requestBody": {
+          "productId": 6,
+          "quantity": 2
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/checkout",
+        "status": 201,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/2",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/2",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/orders/2/cancel",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/2",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "order-cancel-stock": [
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "order-third": [
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/items",
+        "status": 201,
+        "requestBody": {
+          "productId": 6,
+          "quantity": 1
+        },
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/products",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/cart",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/cart/checkout",
+        "status": 201,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "history": [
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "dashboard": [
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/dashboard/summary",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        },
+        "responseBody": {
+          "totalOrders": 3,
+          "pendingOrders": 1,
+          "completedOrders": 1,
+          "cancelledOrders": 1,
+          "lastOrder": {
+            "id": 3,
+            "orderNumber": "ZAM-20261206-000003",
+            "status": "PENDING",
+            "itemsCount": 1,
+            "totalAmount": "39.90",
+            "createdAt": "2026-12-06T19:39:57.427Z"
+          },
+          "recentOrders": [
+            {
+              "id": 3,
+              "orderNumber": "ZAM-20261206-000003",
+              "status": "PENDING",
+              "itemsCount": 1,
+              "totalAmount": "39.90",
+              "createdAt": "2026-12-06T19:39:57.427Z"
+            },
+            {
+              "id": 2,
+              "orderNumber": "ZAM-20261206-000002",
+              "status": "CANCELLED",
+              "itemsCount": 2,
+              "totalAmount": "79.80",
+              "createdAt": "2026-12-06T19:39:52.575Z"
+            },
+            {
+              "id": 1,
+              "orderNumber": "ZAM-20261206-000001",
+              "status": "COMPLETED",
+              "itemsCount": 5,
+              "totalAmount": "174.97",
+              "createdAt": "2026-12-06T19:39:49.801Z"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/dashboard/summary",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        },
+        "responseBody": {
+          "totalOrders": 3,
+          "pendingOrders": 1,
+          "completedOrders": 1,
+          "cancelledOrders": 1,
+          "lastOrder": {
+            "id": 3,
+            "orderNumber": "ZAM-20261206-000003",
+            "status": "PENDING",
+            "itemsCount": 1,
+            "totalAmount": "39.90",
+            "createdAt": "2026-12-06T19:39:57.427Z"
+          },
+          "recentOrders": [
+            {
+              "id": 3,
+              "orderNumber": "ZAM-20261206-000003",
+              "status": "PENDING",
+              "itemsCount": 1,
+              "totalAmount": "39.90",
+              "createdAt": "2026-12-06T19:39:57.427Z"
+            },
+            {
+              "id": 2,
+              "orderNumber": "ZAM-20261206-000002",
+              "status": "CANCELLED",
+              "itemsCount": 2,
+              "totalAmount": "79.80",
+              "createdAt": "2026-12-06T19:39:52.575Z"
+            },
+            {
+              "id": 1,
+              "orderNumber": "ZAM-20261206-000001",
+              "status": "COMPLETED",
+              "itemsCount": 5,
+              "totalAmount": "174.97",
+              "createdAt": "2026-12-06T19:39:49.801Z"
+            }
+          ]
+        }
+      }
+    ],
+    "not-found": [
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/999",
+        "status": 404,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/999",
+        "status": 404,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ],
+    "logout": [
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/dashboard/summary",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        },
+        "responseBody": {
+          "totalOrders": 3,
+          "pendingOrders": 1,
+          "completedOrders": 1,
+          "cancelledOrders": 1,
+          "lastOrder": {
+            "id": 3,
+            "orderNumber": "ZAM-20261206-000003",
+            "status": "PENDING",
+            "itemsCount": 1,
+            "totalAmount": "39.90",
+            "createdAt": "2026-12-06T19:39:57.427Z"
+          },
+          "recentOrders": [
+            {
+              "id": 3,
+              "orderNumber": "ZAM-20261206-000003",
+              "status": "PENDING",
+              "itemsCount": 1,
+              "totalAmount": "39.90",
+              "createdAt": "2026-12-06T19:39:57.427Z"
+            },
+            {
+              "id": 2,
+              "orderNumber": "ZAM-20261206-000002",
+              "status": "CANCELLED",
+              "itemsCount": 2,
+              "totalAmount": "79.80",
+              "createdAt": "2026-12-06T19:39:52.575Z"
+            },
+            {
+              "id": 1,
+              "orderNumber": "ZAM-20261206-000001",
+              "status": "COMPLETED",
+              "itemsCount": 5,
+              "totalAmount": "174.97",
+              "createdAt": "2026-12-06T19:39:49.801Z"
+            }
+          ]
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/auth/me",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/orders/dashboard/summary",
+        "status": 200,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        },
+        "responseBody": {
+          "totalOrders": 3,
+          "pendingOrders": 1,
+          "completedOrders": 1,
+          "cancelledOrders": 1,
+          "lastOrder": {
+            "id": 3,
+            "orderNumber": "ZAM-20261206-000003",
+            "status": "PENDING",
+            "itemsCount": 1,
+            "totalAmount": "39.90",
+            "createdAt": "2026-12-06T19:39:57.427Z"
+          },
+          "recentOrders": [
+            {
+              "id": 3,
+              "orderNumber": "ZAM-20261206-000003",
+              "status": "PENDING",
+              "itemsCount": 1,
+              "totalAmount": "39.90",
+              "createdAt": "2026-12-06T19:39:57.427Z"
+            },
+            {
+              "id": 2,
+              "orderNumber": "ZAM-20261206-000002",
+              "status": "CANCELLED",
+              "itemsCount": 2,
+              "totalAmount": "79.80",
+              "createdAt": "2026-12-06T19:39:52.575Z"
+            },
+            {
+              "id": 1,
+              "orderNumber": "ZAM-20261206-000001",
+              "status": "COMPLETED",
+              "itemsCount": 5,
+              "totalAmount": "174.97",
+              "createdAt": "2026-12-06T19:39:49.801Z"
+            }
+          ]
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/logout",
+        "status": 204,
+        "cors": {
+          "origin": "http://localhost:3000",
+          "credentials": "true"
+        }
+      }
+    ]
+  },
+  "screens": [
+    {
+      "key": "01-register-validation",
+      "caption": "Rejestracja - walidacja po stronie frontendu",
+      "url": "/register"
+    },
+    {
+      "key": "02-register-filled",
+      "caption": "Rejestracja - uzupełniony formularz",
+      "url": "/register"
+    },
+    {
+      "key": "03-login-validation",
+      "caption": "Logowanie - walidacja po stronie frontendu",
+      "url": "/login"
+    },
+    {
+      "key": "04-login-filled",
+      "caption": "Logowanie - uzupełniony formularz",
+      "url": "/login"
+    },
+    {
+      "key": "05-dashboard-empty",
+      "caption": "Dashboard nowego użytkownika - empty state",
+      "url": "/dashboard"
+    },
+    {
+      "key": "06-products",
+      "caption": "Lista produktów po dodaniu do koszyka",
+      "url": "/products"
+    },
+    {
+      "key": "07-products-filter",
+      "caption": "Filtrowanie po kategorii Books",
+      "url": "/products"
+    },
+    {
+      "key": "08-cart",
+      "caption": "Koszyk - po zwiększeniu liczby sztuk Book1",
+      "url": "/cart"
+    },
+    {
+      "key": "09-cart-stock-changed",
+      "caption": "Koszyk - stan magazynu zmienił się po dodaniu do koszyka",
+      "url": "/cart"
+    },
+    {
+      "key": "10-cart-before-checkout",
+      "caption": "Koszyk przed złożeniem zamówienia",
+      "url": "/cart"
+    },
+    {
+      "key": "11-orders-after-checkout",
+      "caption": "Historia zamówień po złożeniu zamówienia",
+      "url": "/orders"
+    },
+    {
+      "key": "12-order-pending",
+      "caption": "Szczegóły zamówienia PENDING",
+      "url": "/orders/1"
+    },
+    {
+      "key": "13-order-completed",
+      "caption": "Zamówienie zakończone",
+      "url": "/orders/1"
+    },
+    {
+      "key": "14-order-cancelled",
+      "caption": "Zamówienie anulowane",
+      "url": "/orders/2"
+    },
+    {
+      "key": "15-orders-history",
+      "caption": "Historia zamówień",
+      "url": "/orders"
+    },
+    {
+      "key": "16-dashboard",
+      "caption": "Dashboard z danymi zagregowanymi",
+      "url": "/dashboard"
+    },
+    {
+      "key": "17-order-not-found",
+      "caption": "Nieistniejące zamówienie - error state",
+      "url": "/orders/999"
+    }
+  ],
+  "cookie": {
+    "name": "auth_token",
+    "value": "P9dY7H…",
+    "domain": "localhost",
+    "path": "/",
+    "expires": 1796587780.630483,
+    "httpOnly": true,
+    "secure": false,
+    "sameSite": "Lax"
+  },
+  "cancelDialog": "Czy na pewno chcesz anulować zamówienie ZAM-20261206-000002?",
+  "book1AfterCancel": "Book1 Books 39,90 zł Na stanie: 3 szt. Dodaj do koszyka"
+}

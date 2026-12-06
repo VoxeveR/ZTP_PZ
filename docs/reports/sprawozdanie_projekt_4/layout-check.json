@@ -1,0 +1,98 @@
+[
+  {
+    "page": 1,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 334,
+    "start": "SPRAWOZDANIE\n\nProjekt 4\n\nIntegracja: frontend - backend\naplikacja React dla API sklepu\n\nPiotr Ziętek\n\nNr albumu 148585   •   Grupa",
+    "end": "ja w cookie, produkty, koszyk, zamówienia,\nIdempotency-Key, anulowanie, dashboard BFF, walidacja formularzy\n\nReact • Vite • React Router • NestJS • PostgreSQL\n\n06.12.2026"
+  },
+  {
+    "page": 2,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 1396,
+    "start": "1. Wstęp\n\nCelem projektu jest połączenie API sklepu z Projektów 1-3 z aplikacją frontendową. Użytkownik rejestruje się i loguje w ",
+    "end": "ji kolejne kroki jak użytkownik. Skrypt zapisał też wszystkie żądania wysłane przez frontend; z nich pochodzą kody odpowiedzi w tabelach „komunikacja frontend - backend”."
+  },
+  {
+    "page": 3,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 1834,
+    "start": "2. Opis dodanych do struktury projektu modułów - moduł frontend\n\nFrontend jest osobnym projektem w katalogu frontend/ z własnym pa",
+    "end": "wzorzec BFF, punkt 7.1).\n\n\n\n\nPOST /orders/{id}/cancel\n\n\t\n\norders: CancelOrderCommand, CancelOrderHandler\n\n\t\n\nAnulowanie zamówienia PENDING z przywróceniem stanu magazynu."
+  },
+  {
+    "page": 4,
+    "width": 793.71875,
+    "height": 1883.609375,
+    "characters": 4199,
+    "start": "3. Ogólny opis komunikacji między frontendem a backendem oraz routing\n\nRysunek 1. Warstwy frontendu i komunikacja z API.\n\nWidoki n",
+    "end": "óry celowo uruchamia efekty dwa razy, dlatego w narzędziach przeglądarki każde pobranie przy wejściu na widok widać podwójnie; w buildzie produkcyjnym jest jedno żądanie."
+  },
+  {
+    "page": 5,
+    "width": 793.71875,
+    "height": 1963.515625,
+    "characters": 1871,
+    "start": "4. Panel logowania oraz rejestracji\n\n4.1. Komunikacja frontend - backend\n\nAkcja w interfejsie\n\n\t\n\nŻądanie (prefiks /api/v1)\n\n\t\n\nRe",
+    "end": "ędny e-mail, hasło bez znaku specjalnego, różne hasła.\n\nRysunek 4. Logowanie - uzupełniony formularz.\n\nRysunek 5. Logowanie - walidacja frontendu przed wysłaniem żądania."
+  },
+  {
+    "page": 6,
+    "width": 793.71875,
+    "height": 1615.75,
+    "characters": 1821,
+    "start": "5. Panel widoku produktów\n\n5.1. Komunikacja frontend - backend\n\nAkcja w interfejsie\n\n\t\n\nŻądanie (prefiks /api/v1)\n\n\t\n\nReakcja wido",
+    "end": ".\n\nRysunek 6. Lista produktów: Mouse1 w całości w koszyku, Book1 z liczbą 4 przy dostępnych 2 sztukach - przycisk zablokowany.\n\nRysunek 7. Filtrowanie po kategorii Books."
+  },
+  {
+    "page": 7,
+    "width": 793.71875,
+    "height": 1331.515625,
+    "characters": 1651,
+    "start": "6. Panel koszyka\n\n6.1. Komunikacja frontend - backend\n\nAkcja w interfejsie\n\n\t\n\nŻądanie (prefiks /api/v1)\n\n\t\n\nReakcja widoku\n\n\n\n\nWe",
+    "end": "szeniu liczby sztuk Book1: wartości pozycji, liczba sztuk i suma.\n\nRysunek 9. Koszyk po zmianie stanu magazynu: podświetlony wiersz, „Ustaw 3 szt.” i błąd 422 z backendu."
+  },
+  {
+    "page": 8,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 1375,
+    "start": "6.3. Zatwierdzenie i anulowanie zamówienia\n\n„Złóż zamówienie” wywołuje POST /cart/checkout. Backend w jednej transakcji tworzy zam",
+    "end": "wróci podwójnie.\n\nRysunek 10. Koszyk przed złożeniem zamówienia (Mouse1 × 3, Tea1 × 2).\n\nRysunek 11. Po złożeniu zamówienia: toast z numerem i nowe zamówienie w historii."
+  },
+  {
+    "page": 9,
+    "width": 793.71875,
+    "height": 2280.21875,
+    "characters": 3759,
+    "start": "7. Panel dashboard\n\n7.1. Komunikacja frontend - backend\n\nAkcja w interfejsie\n\n\t\n\nŻądanie (prefiks /api/v1)\n\n\t\n\nReakcja widoku\n\n\n\n\n",
+    "end": "ności.\n\nRysunek 12. Dashboard: 3 zamówienia (1 oczekujące, 1 zakończone, 1 anulowane) i lista ostatnich zamówień.\n\nRysunek 13. Dashboard nowego użytkownika - empty state."
+  },
+  {
+    "page": 10,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 698,
+    "start": "8. Panel historia zamówień\n\n8.1. Komunikacja frontend - backend\n\nAkcja w interfejsie\n\n\t\n\nŻądanie (prefiks /api/v1)\n\n\t\n\nReakcja wid",
+    "end": "awiera wyłącznie zamówienia zalogowanego użytkownika, bo backend ustala użytkownika z sesji, a nie z parametru żądania.\n\nRysunek 14. Historia zamówień z trzema statusami."
+  },
+  {
+    "page": 11,
+    "width": 793.71875,
+    "height": 2045.859375,
+    "characters": 2303,
+    "start": "9. Panel widok szczegółów zamówienia\n\n9.1. Komunikacja frontend - backend\n\nAkcja w interfejsie\n\n\t\n\nŻądanie (prefiks /api/v1)\n\n\t\n\nR",
+    "end": "Anulowane zamówienie ZAM-20261206-000002; po anulowaniu Book1 ma znowu 3 szt. na stanie.\n\nRysunek 18. Nieistniejące zamówienie /orders/999 - wspólny komponent ErrorState."
+  },
+  {
+    "page": 12,
+    "width": 793.71875,
+    "height": 1122.53125,
+    "characters": 786,
+    "start": "Bibliografia\n\n[1] Sam Newman - Backends For Frontends: https://samnewman.io/patterns/architectural/bff/\n\n[2] React - dokumentacja:",
+    "end": "F - The Idempotency-Key HTTP Header Field (draft): https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/\n\n[9] Vite - dokumentacja: https://vite.dev/"
+  }
+]
